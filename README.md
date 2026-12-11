@@ -1,2 +1,119 @@
-# agent-usage-insights
-Local Copilot CLI usage reports and automated evidence-based insights
+# Agent Usage Insights
+
+A local reporting toolkit for **GitHub Copilot CLI** usage. Despite the repository
+name, other agents are not currently supported. The Node CLI produces a
+self-contained HTML report and structured measurements from selected local
+Copilot sessions.
+
+## Requirements and setup
+
+Install Node.js 18 or newer, Git, and npm/npx. Clone this repository and keep
+`copilot-usage-report.cjs` and `render-copilot-usage.cjs` together. There is no
+installation step. For new reports, npx runs the pinned `ccusage@20.1.3` and
+may download the package and model-pricing data.
+
+## Generate a report
+
+```sh
+node copilot-usage-report.cjs "$HOME/code/my-project" 20260101 20260131
+```
+
+Dates are inclusive, in the local timezone, and use `YYYYMMDD`. Choose matching
+sessions from the interactive picker, or add `--all` to select all matches
+(required for noninteractive runs). The CLI matches session paths within the
+repository and existing linked worktrees via Git's common directory. A deleted
+worktree may not be identifiable unless a saved selection is reused. Set
+`COPILOT_HOME` if logs are not under `~/.copilot`.
+
+The CLI snapshots complete selected logs, including pre-window cumulative
+baselines, and filters measurements by date. It does not modify source logs.
+Temporary snapshots are removed after the run.
+
+```sh
+node copilot-usage-report.cjs --from "$HOME/reports/copilot-usage-example"
+```
+
+`--from` reuses a previous report's saved selection and usage JSON while reading
+the selected local transcripts again. Missing transcripts produce warnings; the
+old report can predate the current snapshots. It cannot be combined with
+repository/date arguments or `--all`.
+
+## Authored insights
+
+Without supplied or AI-authored insights, findings are keyword-based review
+signals, not a semantic analysis or proof of rework. To embed authored prose:
+
+```sh
+node copilot-usage-report.cjs --from "$HOME/reports/copilot-usage-example" --insights insights.json
+```
+
+The JSON must contain nonempty `summary`, `limits`, and `nextStep` strings and a
+`findings` array. Each finding has string fields `title`, `evidence`, and
+`improvement`, plus a `sessions` array of exact session IDs from `sessions.json`.
+An empty findings array is valid. References are checked against the report;
+measurements are regenerated rather than imported from the insights file.
+The generated `review-request.txt` also describes this schema.
+
+## Optional AI review
+
+```sh
+node copilot-usage-report.cjs --from "$HOME/reports/copilot-usage-example" --ai-review
+# Optional review-only controls:
+node copilot-usage-report.cjs --from "$HOME/reports/copilot-usage-example" --ai-review --review-model MODEL --max-review-credits 1
+```
+
+This opt-in requires an installed, authenticated Copilot CLI supporting the
+required programmatic flags. It uses that CLI's account and default model unless
+`--review-model` is specified; `--max-review-credits` accepts a positive limit.
+These options require `--ai-review`, which cannot be combined with `--insights`.
+
+The review sends up to 60 KB of sampled dialogue excerpts and measurements to
+Copilot, incurs AI credits, and may expose sensitive names or content to that
+external service. It does not send full tool outputs, system prompts, or skill
+bodies. Tools are unavailable to the review; file, shell, memory, and URL tool
+permissions are denied. The CLI validates returned JSON and session references.
+Failures stop the run without retries or a prose fallback. Real model inference
+has not been validated for this toolkit; integration tests use a mock CLI.
+
+## Outputs and privacy
+
+By default, a new `copilot-usage-*` directory is created in the current directory;
+`--output NEW_FOLDER` selects a different destination, which must not exist.
+Open `report.html` locally: it has no external scripts or network requests.
+The folder includes `sessions.json`, `daily.json`, `selected-sessions.json`,
+`filters.json`, `analysis.json`, `provenance.json`, and `review-request.txt`.
+Provenance records snapshot hashes and warnings. Optional prose adds
+`insights.json` and `review-signals.json`; AI review also retains
+`review-evidence.json`, `review-response.txt`, and review usage in
+`ai-review-usage.json` when available. Review usage is separate from historical
+session totals; missing review usage is warned about, not treated as zero.
+Partial output is retained on failure and is not presented as a completed report.
+
+Reports, paths, session names, and excerpts can contain sensitive information.
+Review them before sharing and do not commit them. The default generated
+directory is ignored by Git; custom output paths need separate protection.
+Snapshots are local, but npx/pricing downloads and the optional AI review use
+external services.
+
+## Interpretation limits
+
+Costs are recorded usage values or ccusage token-price estimates, not invoices
+or necessarily extra charges. Tool completion records do not prove a command
+succeeded, and overlapping tool durations or human waits are not engineering
+hours. Model-switch boundary costs are not causal switch penalties. Advertised
+but unused skills do not imply their full bodies were loaded; skill sizes are
+characters rather than tokens, and exact per-skill or per-tool dollar
+attribution is unavailable. Embedded subagent receipts can contribute costs
+without their transcripts; unselected subagent transcripts and OTel exports are
+excluded. Treat findings and authored prose as leads, not independently
+verified outcomes.
+
+## Development
+
+```sh
+node --test copilot-usage-report.test.cjs
+node copilot-usage-report.cjs --help
+```
+
+The tests use synthetic fixtures and mocked AI review; they do not require real
+session logs or a paid review.
