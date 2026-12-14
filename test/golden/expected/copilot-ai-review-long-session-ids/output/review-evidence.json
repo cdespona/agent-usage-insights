@@ -1,0 +1,406 @@
+{
+  "scope": "Selected reported sessions only. Dialogue snippets are sampled, not complete transcripts. Assistant statements are claims, not independently verified outcomes.",
+  "filters": {
+    "repo": "/__TMP__/workspace/billing-service",
+    "since": "20261201",
+    "until": "20261210",
+    "timezone": "Europe/Madrid",
+    "agents": [
+      "copilot",
+      "claude",
+      "codex"
+    ]
+  },
+  "totals": {
+    "inputTokens": 13045,
+    "outputTokens": 2890,
+    "cacheCreationTokens": 3900,
+    "cacheReadTokens": 14600,
+    "totalTokens": 34435,
+    "totalCost": 0.138476,
+    "reasoningOutputTokens": 220
+  },
+  "sessions": [
+    {
+      "agent": "copilot",
+      "id": "alpha",
+      "name": "Refactor billing layer and tests",
+      "cost": 0.08,
+      "calls": 3,
+      "tokens": 7500,
+      "firstActivity": "2026-12-02T09:03:00.000Z",
+      "lastActivity": "2026-12-03T10:01:00.000Z"
+    },
+    {
+      "agent": "copilot",
+      "id": "beta",
+      "name": "Fix the rebase conflicts <img src=x onerror=\"window.__xss=1\"></script> on the wrong branch",
+      "cost": 0.0185,
+      "calls": 3,
+      "tokens": 7500,
+      "firstActivity": "2026-12-05T11:01:00.000Z",
+      "lastActivity": "2026-12-05T11:03:00.000Z"
+    },
+    {
+      "agent": "claude",
+      "id": "c0ffee00-0000-4000-8000-000000000001",
+      "name": "Split invoice service into layers",
+      "cost": 0.017176,
+      "tokens": 7535,
+      "firstActivity": "2026-12-06T09:00:05.000Z",
+      "lastActivity": "2026-12-07T10:00:00.000Z"
+    },
+    {
+      "agent": "codex",
+      "id": "2026/12/08/rollout-2026-12-08T09-00-00-01a2b3c4-0000-7000-8000-000000000001",
+      "name": "The acceptance tests are not passing; establish a baseline before changing the API.",
+      "cost": 0.019862499999999998,
+      "tokens": 9800,
+      "lastActivity": "2026-12-09T11:00:30.001Z"
+    },
+    {
+      "agent": "codex",
+      "id": "2026/12/09/rollout-2026-12-09T15-30-00-01a2b3c4-0000-7000-8000-000000000002",
+      "name": "I made the same change on the wrong branch; rebase it onto main.",
+      "cost": 0.0029375,
+      "tokens": 2100,
+      "lastActivity": "2026-12-09T15:30:10.000Z"
+    }
+  ],
+  "measurements": {
+    "records": 13,
+    "creditRecords": 5,
+    "recordedCost": 0.092,
+    "reportCost": 0.138476,
+    "difference": 0.04647599999999999,
+    "toolCalls": 14,
+    "completed": 13,
+    "failed": 4,
+    "timingPairs": 13,
+    "missingStarts": 1,
+    "autoSelections": 1,
+    "switchCount": 3,
+    "switchCost": 0.04,
+    "componentRecords": 1,
+    "toolTokenRecords": 3,
+    "totalInput": 25545,
+    "toolTokens": 1150,
+    "catalogSessions": 3
+  },
+  "tools": [
+    {
+      "name": "view",
+      "calls": 2,
+      "completed": 2,
+      "failed": 0,
+      "unmatchedStarts": 0,
+      "durationMs": 3000
+    },
+    {
+      "name": "exec_command",
+      "calls": 2,
+      "completed": 2,
+      "failed": 1,
+      "unmatchedStarts": 0,
+      "durationMs": 17000
+    },
+    {
+      "name": "bash",
+      "calls": 1,
+      "completed": 1,
+      "failed": 1,
+      "unmatchedStarts": 0,
+      "durationMs": 30000
+    },
+    {
+      "name": "edit",
+      "calls": 1,
+      "completed": 0,
+      "failed": 0,
+      "unmatchedStarts": 1,
+      "durationMs": 0
+    },
+    {
+      "name": "Read",
+      "calls": 1,
+      "completed": 1,
+      "failed": 0,
+      "unmatchedStarts": 0,
+      "durationMs": 3000
+    },
+    {
+      "name": "Bash",
+      "calls": 1,
+      "completed": 1,
+      "failed": 1,
+      "unmatchedStarts": 0,
+      "durationMs": 33000
+    },
+    {
+      "name": "Skill",
+      "calls": 1,
+      "completed": 1,
+      "failed": 0,
+      "unmatchedStarts": 0,
+      "durationMs": 2000
+    },
+    {
+      "name": "Task",
+      "calls": 1,
+      "completed": 1,
+      "failed": 0,
+      "unmatchedStarts": 0,
+      "durationMs": 60000
+    },
+    {
+      "name": "Grep",
+      "calls": 1,
+      "completed": 1,
+      "failed": 0,
+      "unmatchedStarts": 0,
+      "durationMs": 2000
+    },
+    {
+      "name": "shell",
+      "calls": 1,
+      "completed": 1,
+      "failed": 1,
+      "unmatchedStarts": 0,
+      "durationMs": 6000
+    },
+    {
+      "name": "mcp:github/get_issue",
+      "calls": 1,
+      "completed": 1,
+      "failed": 0,
+      "unmatchedStarts": 0,
+      "durationMs": 1000
+    },
+    {
+      "name": "apply_patch",
+      "calls": 1,
+      "completed": 1,
+      "failed": 0,
+      "unmatchedStarts": 0,
+      "durationMs": 2000
+    }
+  ],
+  "modelCosts": [
+    {
+      "model": "gpt-5.2-codex",
+      "calls": 1,
+      "recordedCost": 0,
+      "unpricedCalls": 1
+    },
+    {
+      "model": "gpt-5.2",
+      "calls": 4,
+      "recordedCost": 0.05,
+      "unpricedCalls": 2
+    },
+    {
+      "model": "gpt-5-codex",
+      "calls": 1,
+      "recordedCost": 0,
+      "unpricedCalls": 1
+    },
+    {
+      "model": "claude-sonnet-4.5",
+      "calls": 2,
+      "recordedCost": 0.04,
+      "unpricedCalls": 0
+    },
+    {
+      "model": "claude-haiku-4.5",
+      "calls": 1,
+      "recordedCost": 0.002,
+      "unpricedCalls": 0
+    },
+    {
+      "model": "claude-sonnet-4-5-20250929",
+      "calls": 1,
+      "recordedCost": 0,
+      "unpricedCalls": 1
+    },
+    {
+      "model": "claude-opus-4-5-20251101",
+      "calls": 2,
+      "recordedCost": 0,
+      "unpricedCalls": 2
+    },
+    {
+      "model": "claude-haiku-4-5-20251001",
+      "calls": 1,
+      "recordedCost": 0,
+      "unpricedCalls": 1
+    }
+  ],
+  "modelSwitches": [
+    {
+      "session": "2026/12/08/rollout-2026-12-08T09-00-00-01a2b3c4-0000-7000-8000-000000000001",
+      "from": "gpt-5.2-codex",
+      "to": "gpt-5.2",
+      "cost": null,
+      "cacheWrite": 200,
+      "cacheRead": 3500,
+      "timestamp": "2026-12-09T11:00:30.000Z"
+    },
+    {
+      "session": "alpha",
+      "from": "claude-sonnet-4.5",
+      "to": "gpt-5.2",
+      "cost": 0.04,
+      "cacheWrite": 200,
+      "cacheRead": 800,
+      "timestamp": "2026-12-03T10:01:00Z"
+    },
+    {
+      "session": "c0ffee00-0000-4000-8000-000000000001",
+      "from": "claude-sonnet-4-5-20250929",
+      "to": "claude-opus-4-5-20251101",
+      "cost": null,
+      "cacheWrite": 500,
+      "cacheRead": 2000,
+      "timestamp": "2026-12-06T09:01:00Z"
+    }
+  ],
+  "skills": {
+    "summary": "Historical catalogs were retained for 3 locally analyzed sessions: 156-640 characters; 4 distinct advertised skills. 3 have no recorded invocation in the date window. Catalog metadata may precede that window.",
+    "loaded": [
+      {
+        "name": "tdd",
+        "invocations": 3,
+        "sessions": 3,
+        "bodyCharacters": 55,
+        "minBodyCharacters": 55
+      }
+    ],
+    "unused": [
+      "deploy",
+      "docs",
+      "release-notes"
+    ],
+    "limits": "Character counts are not token counts or dollar amounts. The body column shows the largest recorded body length; missing lengths are unknown. Invocations include inline and reference-based records, not a count of fresh copies in every model request. A skill loaded before the window can remain in context without an in-window invocation.",
+    "recommendation": "Unused skills normally contribute advertised metadata, not their full bodies. Review large, broadly triggered skills, shorten descriptions, and load detailed resources only when needed. Use /skills to disable irrelevant skills and compare fresh sessions. No exact per-skill savings are calculated."
+  },
+  "heuristicSignals": [
+    {
+      "title": "Architectural correction signals (keyword heuristic)",
+      "sessions": [
+        "alpha",
+        "c0ffee00-0000-4000-8000-000000000001"
+      ]
+    },
+    {
+      "title": "Test-boundary and validation signals (keyword heuristic)",
+      "sessions": [
+        "alpha",
+        "2026/12/08/rollout-2026-12-08T09-00-00-01a2b3c4-0000-7000-8000-000000000001"
+      ]
+    },
+    {
+      "title": "Branch or repeated-change signals (keyword heuristic)",
+      "sessions": [
+        "2026/12/09/rollout-2026-12-09T15-30-00-01a2b3c4-0000-7000-8000-000000000002"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "session": "beta",
+      "messages": [
+        {
+          "role": "assistant",
+          "timestamp": "2026-12-05T11:04:00Z",
+          "text": "Rebased onto main."
+        }
+      ]
+    },
+    {
+      "session": "alpha",
+      "messages": [
+        {
+          "role": "user",
+          "timestamp": "2026-12-02T09:00:00Z",
+          "text": "System context <available_skills> <skill> <name>tdd</name> <description>Test first</description> </skill> <skill> <name>deploy</name> <description>Ship it</description> </skill> <skill> <name>docs</name> <description>Write docs</description> </skill> </available_skills>"
+        },
+        {
+          "role": "user",
+          "timestamp": "2026-12-02T09:01:00Z",
+          "text": "This service is a god class; move the responsibilities to the proper layer."
+        },
+        {
+          "role": "user",
+          "timestamp": "2026-12-03T10:00:00Z",
+          "text": "The acceptance tests are not passing; establish a baseline before changing anything."
+        },
+        {
+          "role": "assistant",
+          "timestamp": "2026-12-03T10:02:00Z",
+          "text": "Baseline captured. [code block omitted] All green except two acceptance specs."
+        }
+      ]
+    },
+    {
+      "session": "c0ffee00-0000-4000-8000-000000000001",
+      "messages": [
+        {
+          "role": "user",
+          "timestamp": "2026-12-06T09:00:00Z",
+          "text": "The invoice service is a god class; split responsibilities into the proper layer."
+        },
+        {
+          "role": "assistant",
+          "timestamp": "2026-12-06T09:03:01Z",
+          "text": "No response requested."
+        },
+        {
+          "role": "assistant",
+          "timestamp": "2026-12-07T10:00:00Z",
+          "text": "Split done. [code block omitted]"
+        }
+      ]
+    },
+    {
+      "session": "2026/12/09/rollout-2026-12-09T15-30-00-01a2b3c4-0000-7000-8000-000000000002",
+      "messages": [
+        {
+          "role": "user",
+          "timestamp": "2026-12-09T15:30:02.000Z",
+          "text": "I made the same change on the wrong branch; rebase it onto main."
+        },
+        {
+          "role": "assistant",
+          "timestamp": "2026-12-09T15:30:12.000Z",
+          "text": "Rebase stopped on a conflict."
+        }
+      ]
+    },
+    {
+      "session": "2026/12/08/rollout-2026-12-08T09-00-00-01a2b3c4-0000-7000-8000-000000000001",
+      "messages": [
+        {
+          "role": "user",
+          "timestamp": "2026-12-08T09:00:01.200Z",
+          "text": "The acceptance tests are not passing; establish a baseline before changing the API."
+        },
+        {
+          "role": "user",
+          "timestamp": "2026-12-09T11:00:01.000Z",
+          "text": "Now write the release notes."
+        },
+        {
+          "role": "assistant",
+          "timestamp": "2026-12-09T11:00:31.000Z",
+          "text": "Baseline recorded; release notes drafted."
+        }
+      ]
+    }
+  ],
+  "missingTranscripts": [],
+  "sampling": {
+    "sampledMessageRecords": 13,
+    "omittedMessageRecords": 1,
+    "perExcerptCharacterLimit": 800
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "status": "complete",
+  "scriptVersion": "1.1.0",
+  "ccusageVersion": "Inherited; not recorded in original reports",
+  "nodeVersion": "__NODE_VERSION__",
+  "generatedAt": "__GENERATED_AT__",
+  "sourceReport": "/__TMP__/previous",
+  "authoredInsightsSource": null,
+  "aiReview": {
+    "generator": "Copilot CLI",
+    "requestedModel": "CLI default",
+    "requestedCreditLimit": null,
+    "inputBytes": 8116,
+    "sampling": {
+      "sampledMessageRecords": 13,
+      "omittedMessageRecords": 1,
+      "perExcerptCharacterLimit": 800
+    },
+    "usageOutput": {
+      "aiCredits": 0.25,
+      "model": "mock-model"
+    },
+    "note": "AI-review usage is separate from analyzed historical usage totals."
+  },
+  "warnings": [
+    "Ignored incomplete final line in /__TMP__/copilot-home/session-state/beta/events.jsonl; an active session may have been writing it."
+  ],
+  "snapshots": [
+    {
+      "agent": "copilot",
+      "id": "beta",
+      "sha256": "__SHA256__",
+      "eventCount": 9
+    },
+    {
+      "agent": "copilot",
+      "id": "alpha",
+      "sha256": "__SHA256__",
+      "eventCount": 17
+    },
+    {
+      "agent": "claude",
+      "id": "c0ffee00-0000-4000-8000-000000000001",
+      "sha256": "__SHA256__",
+      "eventCount": 16
+    },
+    {
+      "agent": "codex",
+      "id": "2026/12/09/rollout-2026-12-09T15-30-00-01a2b3c4-0000-7000-8000-000000000002",
+      "sha256": "__SHA256__",
+      "eventCount": 9
+    },
+    {
+      "agent": "codex",
+      "id": "2026/12/08/rollout-2026-12-08T09-00-00-01a2b3c4-0000-7000-8000-000000000001",
+      "sha256": "__SHA256__",
+      "eventCount": 16
+    }
+  ],
+  "limitations": "Original logs are not modified or copied into the report. Unselected subagent transcripts and OTel exports are excluded; embedded subagent receipts can still contribute cost. Imported reports may predate current log snapshots. Deleted worktrees need a saved explicit selection."
+}

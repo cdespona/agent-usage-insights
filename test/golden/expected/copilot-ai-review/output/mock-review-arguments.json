@@ -5,7 +5,7 @@
   "--stream",
   "off",
   "--output-format",
-  "text",
+  "json",
   "--available-tools",
   "--no-ask-user",
   "--no-custom-instructions",

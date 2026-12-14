@@ -349,7 +349,12 @@ function escapeControlCharactersInStrings(text) {
 
 function parseReviewResponse(text, ids) {
   const response = text.trim().replace(/^\uFEFF/, '').replace(/^```(?:json)?\s*\n([\s\S]*?)\n```\s*$/, '$1');
-  return validateInsights(JSON.parse(escapeControlCharactersInStrings(response)), ids);
+  const data = JSON.parse(escapeControlCharactersInStrings(response));
+  // Session IDs never contain whitespace; a line break inside one is a wrapping artifact.
+  for (const finding of Array.isArray(data?.findings) ? data.findings : []) {
+    if (Array.isArray(finding?.sessions)) finding.sessions = finding.sessions.map(id => typeof id === 'string' ? id.replace(/\s+/g, '') : id);
+  }
+  return validateInsights(data, ids);
 }
 
 function runAiReview(options, selected, reports, filters, generated, output, warnings) {
