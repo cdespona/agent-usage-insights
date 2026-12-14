@@ -111,9 +111,16 @@ verified outcomes.
 ## Development
 
 ```sh
-node --test copilot-usage-report.test.cjs
+npm test                      # unit tests and golden (black-box) tests, no install needed
+npm run test:golden:update    # rewrite golden snapshots after an intended output change
+npm install && npx playwright install chromium
+npm run test:browser          # renders the golden report.html files in Chromium
 node copilot-usage-report.cjs --help
 ```
 
-The tests use synthetic fixtures and mocked AI review; they do not require real
-session logs or a paid review.
+The golden tests run the CLI end to end on synthetic session logs with ccusage
+and the Copilot CLI replaced by deterministic mocks, then compare stdout,
+stderr, exit code and every output file with `test/golden/expected`. Machine
+specific values (temporary paths, timestamps, Node version, snapshot hashes) are
+normalized; snapshot hashes are checked separately against what ccusage
+received. The tests do not require real session logs or a paid review.

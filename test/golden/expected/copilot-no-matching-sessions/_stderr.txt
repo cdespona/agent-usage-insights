@@ -1,0 +1,1 @@
+Error: No local sessions match the repository and date range. Deleted worktrees may not be identifiable.

@@ -1,0 +1,22 @@
+{
+  "summary": "2 report sessions; $0.0985 usage value. The 2 most expensive account for $0.0985 (100.0%). Concentration is not evidence of waste.",
+  "limits": "Measurements come from local logs. Findings below use explicit keyword rules and short excerpts; they are review leads, not semantic AI analysis, verified defects, or quantified rework. User-message events may include agent-initiated content. No engineering-hour or counterfactual dollar savings are inferred.",
+  "findings": [
+    {
+      "title": "Architectural correction signals (keyword heuristic)",
+      "evidence": "1 matching user-message records across 1 sessions. Example excerpts: \"This service is a god class; move the responsibilities to the proper layer.\"",
+      "improvement": "Agree on layer responsibilities and reuse constraints; review one representative slice before expanding implementation.",
+      "sessions": [
+        "alpha"
+      ]
+    },
+    {
+      "title": "Test-boundary and validation signals (keyword heuristic)",
+      "evidence": "1 matching user-message records across 1 sessions. Example excerpts: \"The acceptance tests are not passing; establish a baseline before changing anything.\"",
+      "improvement": "Set a scenario-to-test-level matrix and establish a baseline. Separate coverage expansion from test cleanup.",
+      "sessions": [
+        "alpha"
+      ]
+    }
+  ]
+}

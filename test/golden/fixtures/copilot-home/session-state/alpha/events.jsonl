@@ -1,0 +1,17 @@
+{"type":"session.start","id":"evt-001","timestamp":"2026-12-02T08:59:00Z","data":{"context":{"cwd":"__REPO__","gitRoot":"__REPO__"}}}
+{"type":"user.message","id":"evt-002","timestamp":"2026-12-02T09:00:00Z","data":{"content":"System context\n<available_skills>\n<skill>\n<name>tdd</name>\n<description>Test first</description>\n</skill>\n<skill>\n<name>deploy</name>\n<description>Ship it</description>\n</skill>\n<skill>\n<name>docs</name>\n<description>Write docs</description>\n</skill>\n</available_skills>"}}
+{"type":"user.message","id":"evt-003","timestamp":"2026-12-02T09:01:00Z","data":{"content":"This service is a god class; move the responsibilities to the proper layer."}}
+{"type":"session.auto_mode_resolved","id":"evt-004","timestamp":"2026-12-02T09:01:05Z","data":{"model":"claude-sonnet-4.5"}}
+{"type":"tool.execution_start","id":"evt-005","timestamp":"2026-12-02T09:01:10Z","data":{"toolCallId":"a1","toolName":"view"}}
+{"type":"tool.execution_complete","id":"evt-006","timestamp":"2026-12-02T09:01:12Z","data":{"toolCallId":"a1","success":true}}
+{"type":"tool.execution_start","id":"evt-007","timestamp":"2026-12-02T09:01:13Z","data":{"toolCallId":"a2","toolName":"view"}}
+{"type":"tool.execution_complete","id":"evt-008","timestamp":"2026-12-02T09:01:14Z","data":{"toolCallId":"a2","success":true}}
+{"type":"tool.execution_start","id":"evt-009","timestamp":"2026-12-02T09:01:20Z","data":{"toolCallId":"a3","toolName":"bash"}}
+{"type":"tool.execution_complete","id":"evt-010","timestamp":"2026-12-02T09:01:50Z","data":{"toolCallId":"a3","success":false}}
+{"type":"tool.execution_start","id":"evt-011","timestamp":"2026-12-02T09:02:00Z","data":{"toolCallId":"a4","toolName":"edit"}}
+{"type":"skill.invoked","id":"evt-012","timestamp":"2026-12-02T09:02:30Z","data":{"name":"tdd","content":"Write the failing test first, then the smallest change."}}
+{"type":"session.usage_record","id":"evt-013","timestamp":"2026-12-02T09:03:00Z","data":{"usage":{"model":"claude-sonnet-4.5","inputTokens":1200,"outputTokens":300,"cacheReadTokens":800,"cacheWriteTokens":200,"accounting":{"sourceSessionId":"alpha","sequence":1},"toolTokenCount":400,"copilotUsage":{"totalNanoAiu":2500000000,"tokenDetails":[{"tokenType":"input","tokenCount":1200,"costPerBatch":3000000,"batchSize":1000},{"tokenType":"output","tokenCount":300,"costPerBatch":15000000,"batchSize":1000}]}}}}
+{"type":"session.usage_record","id":"evt-014","timestamp":"2026-12-02T09:04:00Z","data":{"usage":{"model":"claude-sonnet-4.5","inputTokens":1200,"outputTokens":300,"cacheReadTokens":800,"cacheWriteTokens":200,"accounting":{"sourceSessionId":"alpha","sequence":2},"toolTokenCount":400,"copilotUsage":{"totalNanoAiu":1500000000}}}}
+{"type":"user.message","id":"evt-015","timestamp":"2026-12-03T10:00:00Z","data":{"content":"The acceptance tests are not passing; establish a baseline before changing anything."}}
+{"type":"session.usage_record","id":"evt-016","timestamp":"2026-12-03T10:01:00Z","data":{"usage":{"model":"gpt-5.2","inputTokens":1200,"outputTokens":300,"cacheReadTokens":800,"cacheWriteTokens":200,"accounting":{"sourceSessionId":"alpha","sequence":3},"toolTokenCount":350,"copilotUsage":{"totalNanoAiu":4000000000}}}}
+{"type":"assistant.message","id":"evt-017","timestamp":"2026-12-03T10:02:00Z","data":{"content":"Baseline captured.\n```sh\nnpm test\n```\nAll green except two acceptance specs."}}

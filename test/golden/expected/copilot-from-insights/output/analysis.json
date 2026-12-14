@@ -1,0 +1,128 @@
+{
+  "summary": "Authored summary: most cost sits in the billing refactor.",
+  "limits": "Supplied prose from insights.json. Not automatically regenerated or independently verified. Authored from two synthetic sessions only. Snapshot warnings: 1; see provenance.json.",
+  "findings": [
+    {
+      "title": "Layering feedback arrived after implementation started",
+      "evidence": "The user asked to move responsibilities to the proper layer.",
+      "improvement": "Agree on layer boundaries before the first edit.",
+      "sessions": [
+        "alpha"
+      ]
+    }
+  ],
+  "nextStep": "Review one slice before expanding the refactor.",
+  "telemetry": {
+    "scope": "Tool and skill metrics cover locally available sessions with ccusage report rows. Usage receipts are deduplicated across selected snapshots, including embedded subagent receipts; switches are grouped by source session, not by containing file.",
+    "metrics": {
+      "records": 6,
+      "creditRecords": 5,
+      "recordedCost": 0.092,
+      "reportCost": 0.0985,
+      "difference": 0.006500000000000006,
+      "toolCalls": 4,
+      "completed": 3,
+      "failed": 1,
+      "timingPairs": 3,
+      "missingStarts": 1,
+      "autoSelections": 1,
+      "switchCount": 1,
+      "switchCost": 0.04,
+      "componentRecords": 1,
+      "toolTokenRecords": 3,
+      "totalInput": 7200,
+      "toolTokens": 1150,
+      "catalogSessions": 1
+    },
+    "models": [
+      {
+        "model": "claude-sonnet-4.5",
+        "calls": 2,
+        "recordedCost": 0.04,
+        "unpricedCalls": 0
+      },
+      {
+        "model": "gpt-5.2",
+        "calls": 3,
+        "recordedCost": 0.05,
+        "unpricedCalls": 1
+      },
+      {
+        "model": "claude-haiku-4.5",
+        "calls": 1,
+        "recordedCost": 0.002,
+        "unpricedCalls": 0
+      }
+    ],
+    "summary": "4 tool starts, 3 completions, and 6 deduplicated model calls in the date window. 5 calls have recorded credits totaling $0.0920. Report value: $0.0985; difference: $0.0065. Differences can include checkpoint/shutdown credits, token estimates, or missing receipts; they are not automatically attributable to any tool.",
+    "tools": [
+      {
+        "name": "view",
+        "calls": 2,
+        "completed": 2,
+        "failed": 0,
+        "unmatchedStarts": 0,
+        "durationMs": 3000
+      },
+      {
+        "name": "bash",
+        "calls": 1,
+        "completed": 1,
+        "failed": 1,
+        "unmatchedStarts": 0,
+        "durationMs": 30000
+      },
+      {
+        "name": "edit",
+        "calls": 1,
+        "completed": 0,
+        "failed": 0,
+        "unmatchedStarts": 1,
+        "durationMs": 0
+      }
+    ],
+    "toolNotes": "1 completed invocations were marked unsuccessful. 1 completions have no start record. Timing pairs: 3. Durations are summed tool-call elapsed time, NOT engineering hours: calls overlap, background work can outlive a tool response, and ask_user includes human waiting. A successful shell tool can run a command that fails.",
+    "costComponents": [
+      {
+        "name": "input",
+        "cost": 0.000036
+      },
+      {
+        "name": "output",
+        "cost": 0.000044999999999999996
+      }
+    ],
+    "switches": [
+      {
+        "session": "alpha",
+        "from": "claude-sonnet-4.5",
+        "to": "gpt-5.2",
+        "cost": 0.04,
+        "cacheWrite": 200,
+        "cacheRead": 800,
+        "timestamp": "2026-12-03T10:01:00Z"
+      }
+    ],
+    "switchNotes": "1 Auto selection events; 1 observed changes between consecutive in-window model calls. 1 switch-boundary calls have recorded cost totaling $0.0400. This is their call cost, NOT incremental cost caused by switching. The model before the first in-window call is not classified; context size, task changes and caching confound comparisons.",
+    "toolFootprint": "3 calls report toolTokenCount; mean 383 reported tokens per call. Their summed footprint is 16.0% of all recorded input tokens, including cached input. Missing toolTokenCount values are not estimated. This is not a dollar allocation to tool calls.",
+    "recommendation": "Prioritize frequent reads, meaningful tool failures, context/cache-write patterns, and requirement stability. Inspect whether calls are necessary before changing the workflow. Tool cost and causal savings from model switches are not identifiable here.",
+    "skills": {
+      "summary": "Historical catalogs were retained for 1 locally analyzed sessions: 218-218 characters; 3 distinct advertised skills. 2 have no recorded invocation in the date window. Catalog metadata may precede that window.",
+      "loaded": [
+        {
+          "name": "tdd",
+          "invocations": 1,
+          "sessions": 1,
+          "bodyCharacters": 55,
+          "minBodyCharacters": 55
+        }
+      ],
+      "unused": [
+        "deploy",
+        "docs"
+      ],
+      "limits": "Character counts are not token counts or dollar amounts. The body column shows the largest recorded body length; missing lengths are unknown. Invocations include inline and reference-based records, not a count of fresh copies in every model request. A skill loaded before the window can remain in context without an in-window invocation.",
+      "recommendation": "Unused skills normally contribute advertised metadata, not their full bodies. Review large, broadly triggered skills, shorten descriptions, and load detailed resources only when needed. Use /skills to disable irrelevant skills and compare fresh sessions. No exact per-skill savings are calculated."
+    }
+  }
+}
