@@ -40,6 +40,13 @@ scenario('copilot-new-report', sandbox => {
   assert.notEqual(sha256File(source), provenance.snapshots.find(item => item.id === 'beta').sha256);
 });
 
+scenario('explicit --agent copilot matches the default', sandbox => {
+  const output = path.join(sandbox.tmp, 'report');
+  const result = sandbox.run([sandbox.repo, ...WINDOW, '--agent', 'copilot', '--all', '--output', output]);
+  assert.equal(result.status, 0, result.stderr);
+  compareGolden('copilot-new-report', capture(result, output, sandbox));
+});
+
 scenario('copilot-from-insights', sandbox => {
   const previous = path.join(sandbox.tmp, 'previous');
   newReport(sandbox, previous);

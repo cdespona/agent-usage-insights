@@ -18,7 +18,9 @@ may download the package and model-pricing data.
 node copilot-usage-report.cjs "$HOME/code/my-project" 20260101 20260131
 ```
 
-Dates are inclusive, in the local timezone, and use `YYYYMMDD`. Choose matching
+Dates are inclusive, in the local timezone, and use `YYYYMMDD`. `--agent`
+names whose logs to analyze; `copilot` is the default and, for now, the only
+supported value. It cannot be combined with `--from`. Choose matching
 sessions from the interactive picker, or add `--all` to select all matches
 (required for noninteractive runs). The CLI matches session paths within the
 repository and existing linked worktrees via Git's common directory. A deleted
