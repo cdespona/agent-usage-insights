@@ -1,0 +1,10 @@
+{"type":"session.start","id":"evt-001","timestamp":"2026-11-30T18:00:00Z","data":{"context":{"cwd":"__REPO__/packages/api"}}}
+{"type":"user.message","id":"evt-002","timestamp":"2026-11-30T18:00:10Z","data":{"content":"Fix the rebase conflicts <img src=x onerror=\"window.__xss=1\"></script> on the wrong branch"}}
+{"type":"session.usage_record","id":"evt-003","timestamp":"2026-11-30T18:01:00Z","data":{"usage":{"model":"claude-haiku-4.5","inputTokens":1200,"outputTokens":300,"cacheReadTokens":800,"cacheWriteTokens":200,"accounting":{"sourceSessionId":"beta","sequence":1},"copilotUsage":{"totalNanoAiu":300000000}}}}
+{"type":"tool.execution_complete","id":"evt-004","timestamp":"2026-12-05T11:00:00Z","data":{"toolCallId":"orphan","success":true}}
+{"type":"session.usage_record","id":"evt-005","timestamp":"2026-12-05T11:01:00Z","data":{"usage":{"model":"gpt-5.2","inputTokens":1200,"outputTokens":300,"cacheReadTokens":800,"cacheWriteTokens":200,"accounting":{"sourceSessionId":"beta","sequence":2},"copilotUsage":{"totalNanoAiu":1000000000}}}}
+{"type":"session.usage_record","id":"evt-006","timestamp":"2026-12-05T11:01:00Z","data":{"usage":{"model":"gpt-5.2","inputTokens":1200,"outputTokens":300,"cacheReadTokens":800,"cacheWriteTokens":200,"accounting":{"sourceSessionId":"beta","sequence":2},"copilotUsage":{"totalNanoAiu":1000000000}}}}
+{"type":"session.usage_record","id":"evt-007","timestamp":"2026-12-05T11:02:00Z","data":{"usage":{"model":"claude-haiku-4.5","inputTokens":1200,"outputTokens":300,"cacheReadTokens":800,"cacheWriteTokens":200,"accounting":{"sourceSessionId":"beta-subagent","sequence":1},"copilotUsage":{"totalNanoAiu":200000000}}}}
+{"type":"session.usage_record","id":"evt-008","timestamp":"2026-12-05T11:03:00Z","data":{"usage":{"model":"gpt-5.2","inputTokens":1200,"outputTokens":300,"cacheReadTokens":800,"cacheWriteTokens":200,"accounting":{"sourceSessionId":"beta","sequence":3}}}}
+{"type":"assistant.message","id":"evt-009","timestamp":"2026-12-05T11:04:00Z","data":{"content":"Rebased onto main."}}
+{"type":"assistant.message","timestamp":"2026-12-05T11:05:00Z","data":{"content":"partial

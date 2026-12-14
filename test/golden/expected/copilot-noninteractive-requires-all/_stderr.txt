@@ -1,0 +1,1 @@
+Error: Use --all for noninteractive runs.
