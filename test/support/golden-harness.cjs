@@ -144,6 +144,8 @@ function capture(result, output, sandbox) {
 
 function compareGolden(name, actual) {
   const directory = path.join(EXPECTED, name);
+  // Snapshots must not depend on where the repository is checked out.
+  for (const [file, content] of Object.entries(actual)) assert(!content.includes(ROOT), `${name}/${file} contains the checkout path ${ROOT}; pass sandbox paths instead.`);
   if (UPDATE) {
     fs.rmSync(directory, { recursive: true, force: true });
     for (const [file, content] of Object.entries(actual)) {

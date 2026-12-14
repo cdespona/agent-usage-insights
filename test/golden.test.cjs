@@ -43,8 +43,11 @@ scenario('copilot-new-report', sandbox => {
 scenario('copilot-from-insights', sandbox => {
   const previous = path.join(sandbox.tmp, 'previous');
   newReport(sandbox, previous);
+  // Copy the insights into the sandbox: provenance records their absolute path.
+  const insights = path.join(sandbox.tmp, 'insights.json');
+  fs.copyFileSync(path.join(FIXTURES, 'insights.json'), insights);
   const output = path.join(sandbox.tmp, 'report');
-  const result = sandbox.run(['--from', previous, '--insights', path.join(FIXTURES, 'insights.json'), '--output', output]);
+  const result = sandbox.run(['--from', previous, '--insights', insights, '--output', output]);
   assert.equal(result.status, 0, result.stderr);
   compareGolden('copilot-from-insights', capture(result, output, sandbox));
 });

@@ -5,7 +5,7 @@
   "nodeVersion": "__NODE_VERSION__",
   "generatedAt": "__GENERATED_AT__",
   "sourceReport": "/__TMP__/previous",
-  "authoredInsightsSource": "/home/user/agent-usage-insights/test/golden/fixtures/insights.json",
+  "authoredInsightsSource": "/__TMP__/insights.json",
   "aiReview": null,
   "warnings": [
     "Ignored incomplete final line in /__TMP__/copilot-home/session-state/beta/events.jsonl; an active session may have been writing it."
