@@ -1,0 +1,9 @@
+{
+  "turns": [
+    {
+      "input_tokens": 8000,
+      "cached_input_tokens": 0,
+      "output_tokens": 350
+    }
+  ]
+}

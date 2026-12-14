@@ -1,0 +1,47 @@
+{
+  "status": "complete",
+  "scriptVersion": "1.1.0",
+  "ccusageVersion": "Inherited; not recorded in original reports",
+  "nodeVersion": "__NODE_VERSION__",
+  "generatedAt": "__GENERATED_AT__",
+  "sourceReport": "/__TMP__/previous",
+  "authoredInsightsSource": null,
+  "aiReview": {
+    "generator": "Claude Code CLI",
+    "requestedModel": "sonnet",
+    "requestedCreditLimit": 0.5,
+    "creditLimitUnit": "USD (--max-budget-usd)",
+    "reviewAgent": "claude",
+    "inputBytes": 3649,
+    "sampling": {
+      "sampledMessageRecords": 3,
+      "omittedMessageRecords": 1,
+      "perExcerptCharacterLimit": 800
+    },
+    "usageOutput": {
+      "totalCostUsd": 0.031,
+      "usage": {
+        "input_tokens": 9000,
+        "output_tokens": 400
+      },
+      "modelUsage": {
+        "claude-sonnet-mock": {
+          "costUSD": 0.031
+        }
+      },
+      "turns": 1,
+      "durationMs": 4200
+    },
+    "note": "AI-review usage is separate from analyzed historical usage totals."
+  },
+  "warnings": [],
+  "snapshots": [
+    {
+      "agent": "claude",
+      "id": "c0ffee00-0000-4000-8000-000000000001",
+      "sha256": "__SHA256__",
+      "eventCount": 16
+    }
+  ],
+  "limitations": "Original logs are not modified or copied into the report. Unselected subagent transcripts and OTel exports are excluded; embedded subagent receipts can still contribute cost. Imported reports may predate current log snapshots. Deleted worktrees need a saved explicit selection."
+}

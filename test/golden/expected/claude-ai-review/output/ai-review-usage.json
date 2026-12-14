@@ -1,0 +1,14 @@
+{
+  "totalCostUsd": 0.031,
+  "usage": {
+    "input_tokens": 9000,
+    "output_tokens": 400
+  },
+  "modelUsage": {
+    "claude-sonnet-mock": {
+      "costUSD": 0.031
+    }
+  },
+  "turns": 1,
+  "durationMs": 4200
+}

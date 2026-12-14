@@ -67,6 +67,39 @@ console.log(JSON.stringify({
 }));
 `;
 
+const REVIEW_JSON = JSON.stringify({
+  summary: 'Mock review: the billing refactor dominates cost.',
+  limits: 'Mock review over sampled synthetic excerpts.',
+  findings: [{ title: 'Late layering feedback', evidence: 'alpha asked to move responsibilities.', improvement: 'Agree on layers first.', sessions: ['alpha'] }],
+  nextStep: 'Pilot a layering checklist.',
+});
+
+// Shared start of the Claude Code and Codex mocks: answer --help, then record how they were run.
+const MOCK_REVIEW_PRELUDE = (flags) => `#!/usr/bin/env node
+'use strict';
+const fs = require('node:fs');
+const args = process.argv.slice(2);
+if (args.includes('--help')) { console.log(${JSON.stringify(flags)}); process.exit(0); }
+const prompt = args.find(arg => arg.startsWith('Analyze the following'));
+fs.writeFileSync(process.env.GOLDEN_REVIEW_LOG, JSON.stringify({
+  args: args.map(arg => arg === prompt ? '<prompt>' : arg), promptHeader: prompt.split('\\n')[0],
+  cwdIsEmpty: fs.readdirSync(process.cwd()).length === 0,
+}, null, 2) + '\\n');
+const reviewJson = ${JSON.stringify(REVIEW_JSON)}.replace('"alpha"', JSON.stringify(process.env.GOLDEN_REVIEW_SESSION || 'alpha'));
+`;
+
+const MOCK_CLAUDE = MOCK_REVIEW_PRELUDE('--print --tools --output-format --strict-mcp-config --mcp-config --disable-slash-commands --no-session-persistence --max-budget-usd') + `
+if (process.env.GOLDEN_REVIEW_MODE === 'error') { console.log(JSON.stringify({ type: 'result', subtype: 'error_max_budget_usd', is_error: true })); process.exit(0); }
+console.log(JSON.stringify({ type: 'result', subtype: 'success', is_error: false, result: reviewJson, total_cost_usd: 0.031, num_turns: 1, duration_ms: 4200,
+  usage: { input_tokens: 9000, output_tokens: 400 }, modelUsage: { 'claude-sonnet-mock': { costUSD: 0.031 } } }));
+`;
+
+const MOCK_CODEX = MOCK_REVIEW_PRELUDE('--sandbox --skip-git-repo-check --ephemeral --ignore-user-config --ignore-rules --output-last-message --json --cd') + `
+fs.writeFileSync(args[args.indexOf('--output-last-message') + 1], reviewJson);
+console.log(JSON.stringify({ type: 'thread.started', thread_id: 'mock' }));
+console.log(JSON.stringify({ type: 'turn.completed', usage: { input_tokens: 8000, cached_input_tokens: 0, output_tokens: 350 } }));
+`;
+
 function writeExecutable(directory, name, code) {
   fs.mkdirSync(directory, { recursive: true });
   fs.writeFileSync(path.join(directory, name), code, { mode: 0o755 });
@@ -118,26 +151,31 @@ function createSandbox({ without = [] } = {}) {
   const bin = path.join(tmp, 'bin');
   writeExecutable(bin, 'npx', MOCK_NPX);
   writeExecutable(bin, 'copilot', MOCK_COPILOT);
+  writeExecutable(bin, 'claude', MOCK_CLAUDE);
+  writeExecutable(bin, 'codex', MOCK_CODEX);
   const stagedLog = path.join(tmp, 'staged.jsonl');
-  const run = (args, { cwd = tmp } = {}) => {
+  const reviewLog = path.join(tmp, 'review.json');
+  const run = (args, { cwd = tmp, env = {} } = {}) => {
     const result = spawnSync(process.execPath, [CLI, ...args], {
       cwd, encoding: 'utf8', input: '',
       env: {
         PATH: `${bin}${path.delimiter}${process.env.PATH}`, HOME: tmp, TZ: TIMEZONE, LANG: 'C',
-        ...homes, GOLDEN_CCUSAGE_DIR: path.join(FIXTURES, 'ccusage'), GOLDEN_STAGED_LOG: stagedLog,
+        ...homes, GOLDEN_CCUSAGE_DIR: path.join(FIXTURES, 'ccusage'), GOLDEN_STAGED_LOG: stagedLog, GOLDEN_REVIEW_LOG: reviewLog, ...env,
       },
     });
     if (result.error) throw result.error;
     return result;
   };
   const stagedRuns = () => fs.existsSync(stagedLog) ? fs.readFileSync(stagedLog, 'utf8').trim().split('\n').map(line => JSON.parse(line)) : [];
-  return { tmp, repo, home, run, stagedRuns, cleanup: () => fs.rmSync(tmp, { recursive: true, force: true }) };
+  const reviewRun = () => fs.existsSync(reviewLog) ? fs.readFileSync(reviewLog, 'utf8') : null;
+  return { tmp, repo, home, run, stagedRuns, reviewRun, cleanup: () => fs.rmSync(tmp, { recursive: true, force: true }) };
 }
 
 // Replace values that legitimately vary between machines and runs.
 function normalize(text, sandbox) {
   return text
     .split(sandbox.tmp).join('/__TMP__')
+    .replace(/[^"\s]*\/usage-review-[A-Za-z0-9]{6}/g, '/__REVIEW_WORKDIR__')
     .replace(/("generatedAt": )"[^"]+"/g, '$1"__GENERATED_AT__"')
     .replace(/("nodeVersion": )"[^"]+"/g, '$1"__NODE_VERSION__"')
     .replace(/("sha256": )"[0-9a-f]{64}"/g, '$1"__SHA256__"');
@@ -150,7 +188,9 @@ function listFiles(directory) {
 
 // Capture stdout, stderr, exit code and every output file as one golden snapshot.
 function capture(result, output, sandbox) {
+  const review = sandbox.reviewRun();
   const files = {
+    ...(review === null ? {} : { '_review-cli.json': normalize(review, sandbox) }),
     '_exit-code.txt': `${result.status}\n`,
     '_stdout.txt': normalize(result.stdout, sandbox),
     '_stderr.txt': normalize(result.stderr, sandbox),

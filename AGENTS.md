@@ -3,7 +3,7 @@
 ## Project layout
 
 - `copilot-usage-report.cjs` is the Node CLI, agent-neutral session analysis,
-  import, and optional Copilot review orchestration.
+  import, and optional AI review orchestration.
 - `agents/` holds one adapter per supported agent (`agents/index.cjs` documents
   the interface). An adapter finds and snapshots its sessions, stages them for
   ccusage, and maps raw events onto neutral records (messages, tools, skills,
@@ -11,12 +11,14 @@
   those records, so a new agent should not need changes to it.
 - `lib/common.cjs` holds agent-independent helpers (dates, repository
   matching, JSONL snapshots, JSON output).
+- `lib/reviewers.cjs` defines how each agent CLI is invoked for `--ai-review`
+  with its tools and persistence switched off as far as that CLI allows.
 - `render-copilot-usage.cjs` renders the self-contained HTML report.
 - `copilot-usage-report.test.cjs` contains Node's built-in unit tests and
   synthetic fixtures. `README.md` documents the supported commands and limitations.
 - `test/agents.test.cjs` checks the adapter contract for every registered agent.
 - `test/golden.test.cjs` runs the CLI as a black box against the synthetic
-  logs in `test/golden/fixtures/<agent>-home` (ccusage and Copilot replaced by
+  logs in `test/golden/fixtures/<agent>-home` (ccusage and the review CLIs replaced by
   mocks from `test/support/golden-harness.cjs`) and compares stdout, stderr,
   exit code and every output file with `test/golden/expected`. The mock serves
   `test/golden/fixtures/ccusage/<agent>/<command>.json`; for Claude Code and

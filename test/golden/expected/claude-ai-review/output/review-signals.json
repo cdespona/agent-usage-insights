@@ -1,0 +1,14 @@
+{
+  "summary": "1 report sessions; $0.0172 usage value. The 1 most expensive account for $0.0172 (100.0%). Concentration is not evidence of waste.",
+  "limits": "Measurements come from local logs. Findings below use explicit keyword rules and short excerpts; they are review leads, not semantic AI analysis, verified defects, or quantified rework. User-message events may include agent-initiated content. No engineering-hour or counterfactual dollar savings are inferred. Claude Code logs record tokens but no cost: its costs are ccusage token-price estimates. Skill bodies are not logged, so their sizes are unknown.",
+  "findings": [
+    {
+      "title": "Architectural correction signals (keyword heuristic)",
+      "evidence": "1 matching user-message records across 1 sessions. Example excerpts: \"The invoice service is a god class; split responsibilities into the proper layer.\"",
+      "improvement": "Agree on layer responsibilities and reuse constraints; review one representative slice before expanding implementation.",
+      "sessions": [
+        "c0ffee00-0000-4000-8000-000000000001"
+      ]
+    }
+  ]
+}

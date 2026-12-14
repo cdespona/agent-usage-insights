@@ -1,0 +1,9 @@
+[
+  {
+    "agent": "claude",
+    "id": "c0ffee00-0000-4000-8000-000000000001",
+    "name": "Split invoice service into layers",
+    "cwd": "/__TMP__/workspace/billing-service",
+    "project": "-workspace-billing-service"
+  }
+]

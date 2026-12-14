@@ -1,0 +1,14 @@
+[
+  {
+    "agent": "codex",
+    "id": "2026/12/09/rollout-2026-12-09T15-30-00-01a2b3c4-0000-7000-8000-000000000002",
+    "name": "I made the same change on the wrong branch; rebase it onto main.",
+    "cwd": "/__TMP__/workspace/billing-service"
+  },
+  {
+    "agent": "codex",
+    "id": "2026/12/08/rollout-2026-12-08T09-00-00-01a2b3c4-0000-7000-8000-000000000001",
+    "name": "The acceptance tests are not passing; establish a baseline before changing the API.",
+    "cwd": "/__TMP__/workspace/billing-service/packages/api"
+  }
+]

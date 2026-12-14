@@ -1,0 +1,60 @@
+{
+  "daily": [
+    {
+      "date": "2026-12-08",
+      "inputTokens": 3000,
+      "outputTokens": 300,
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 1000,
+      "reasoningOutputTokens": 120,
+      "totalTokens": 4300,
+      "totalCost": 0.009625,
+      "modelsUsed": [
+        "gpt-5.2-codex"
+      ],
+      "modelBreakdowns": [
+        {
+          "modelName": "gpt-5.2-codex",
+          "inputTokens": 3000,
+          "outputTokens": 300,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 1000,
+          "cost": 0.009625
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "inputTokens": 2800,
+      "outputTokens": 600,
+      "cacheCreationTokens": 200,
+      "cacheReadTokens": 4000,
+      "reasoningOutputTokens": 100,
+      "totalTokens": 7600,
+      "totalCost": 0.013175,
+      "modelsUsed": [
+        "gpt-5-codex",
+        "gpt-5.2"
+      ],
+      "modelBreakdowns": [
+        {
+          "modelName": "unknown",
+          "inputTokens": 2800,
+          "outputTokens": 600,
+          "cacheCreationTokens": 200,
+          "cacheReadTokens": 4000,
+          "cost": 0.013175
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "inputTokens": 5800,
+    "outputTokens": 900,
+    "cacheCreationTokens": 200,
+    "cacheReadTokens": 5000,
+    "reasoningOutputTokens": 220,
+    "totalTokens": 11900,
+    "totalCost": 0.0228
+  }
+}

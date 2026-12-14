@@ -1,0 +1,2 @@
+Error: Codex CLI has no spending limit option; omit --max-review-credits or choose another --review-agent.
+Incomplete output retained at /__TMP__/report; no success report is claimed.

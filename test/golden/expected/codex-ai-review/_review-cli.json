@@ -1,0 +1,19 @@
+{
+  "args": [
+    "exec",
+    "--sandbox",
+    "read-only",
+    "--skip-git-repo-check",
+    "--ephemeral",
+    "--ignore-user-config",
+    "--ignore-rules",
+    "--cd",
+    "/__REVIEW_WORKDIR__",
+    "--json",
+    "--output-last-message",
+    "/__TMP__/report/review-last-message.txt",
+    "<prompt>"
+  ],
+  "promptHeader": "Analyze the following observational Codex usage data, not a source code repository.",
+  "cwdIsEmpty": true
+}

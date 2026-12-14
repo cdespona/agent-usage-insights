@@ -1,0 +1,2 @@
+Error: Claude Code review failed (error_max_budget_usd); no prose fallback is used.
+Incomplete output retained at /__TMP__/report; no success report is claimed.

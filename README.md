@@ -74,21 +74,31 @@ The generated `review-request.txt` also describes this schema.
 ```sh
 node copilot-usage-report.cjs --from "$HOME/reports/copilot-usage-example" --ai-review
 # Optional review-only controls:
-node copilot-usage-report.cjs --from "$HOME/reports/copilot-usage-example" --ai-review --review-model MODEL --max-review-credits 1
+node copilot-usage-report.cjs --from "$HOME/reports/copilot-usage-example" --ai-review --review-agent claude --review-model sonnet --max-review-credits 0.5
 ```
 
-This opt-in requires an installed, authenticated Copilot CLI supporting the
-required programmatic flags. It uses that CLI's account and default model unless
-`--review-model` is specified; `--max-review-credits` accepts a positive limit.
-These options require `--ai-review`, which cannot be combined with `--insights`.
+`--review-agent copilot|claude|codex` picks the CLI that writes the review. By
+default it is the analyzed agent, or Copilot for a combined report. The chosen
+CLI must be installed, authenticated and new enough to support the flags below.
+It uses that CLI's account and default model unless `--review-model` is given.
+`--max-review-credits` takes a positive limit in that CLI's unit: Copilot AI
+credits, or USD for Claude Code (`--max-budget-usd`). Codex has no spending
+limit, so the option is rejected for it. These options require `--ai-review`,
+which cannot be combined with `--insights`.
+
+| Review agent | How it is restricted |
+| --- | --- |
+| Copilot | No available tools; read, write, shell, memory and URL tools denied; no custom instructions or built-in MCPs; session not synced |
+| Claude Code | No built-in tools (`--tools ""`), no MCP servers, no slash commands or skills, session not persisted; runs in an empty temporary directory |
+| Codex | Codex cannot disable its tools: it runs with a read-only sandbox in an empty temporary directory, without your `config.toml` (so without its MCP servers) or execpolicy rules, and is not persisted |
 
 The review sends up to 60 KB of sampled dialogue excerpts and measurements to
-Copilot, incurs AI credits, and may expose sensitive names or content to that
+the chosen agent's service, incurs AI credits, and may expose sensitive names or content to that
 external service. It does not send full tool outputs, system prompts, or skill
-bodies. Tools are unavailable to the review; file, shell, memory, and URL tool
-permissions are denied. The CLI validates returned JSON and session references.
-Failures stop the run without retries or a prose fallback. Real model inference
-has not been validated for this toolkit; integration tests use a mock CLI.
+bodies. The CLI validates returned JSON and session references. Review usage
+is saved in `ai-review-usage.json` when the CLI reports it. Failures stop the
+run without retries or a prose fallback. Real model inference has not been
+validated for this toolkit; integration tests use mock CLIs.
 
 ## Outputs and privacy
 
