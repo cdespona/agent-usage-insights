@@ -59,12 +59,15 @@ if (args.includes('--help')) {
 }
 fs.writeFileSync('mock-review-arguments.json', JSON.stringify(args, null, 2) + '\\n');
 fs.writeFileSync(args[args.indexOf('--usage-output-file') + 1], JSON.stringify({ aiCredits: 0.25, model: 'mock-model' }) + '\\n');
-console.log(JSON.stringify({
+const reply = JSON.stringify({
   summary: 'Mock review: the billing refactor dominates cost.',
   limits: 'Mock review over sampled synthetic excerpts.',
   findings: [{ title: 'Late layering feedback', evidence: 'alpha asked to move responsibilities.', improvement: 'Agree on layers first.', sessions: ['alpha'] }],
   nextStep: 'Pilot a layering checklist.',
-}));
+});
+// Real models sometimes emit literal line breaks and tabs inside JSON strings.
+const raw = 'dominates cost.' + String.fromCharCode(10) + String.fromCharCode(9) + 'Second line.';
+console.log(process.env.GOLDEN_REVIEW_MODE === 'raw-control-characters' ? reply.replace('dominates cost.', raw) : reply);
 `;
 
 const REVIEW_JSON = JSON.stringify({

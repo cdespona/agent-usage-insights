@@ -328,9 +328,28 @@ function reviewEvidence(selected, reports, filters, analysis) {
   return { evidence, serialized };
 }
 
+// Models often put literal line breaks or tabs inside JSON strings, which strict JSON forbids.
+// Escape raw control characters only inside string literals; everything else stays strict.
+function escapeControlCharactersInStrings(text) {
+  let result = '', inString = false, escaped = false;
+  for (const character of text) {
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (character === '\\') escaped = true;
+      else if (character === '"') inString = false;
+      else if (character < ' ') {
+        result += { '\n': '\\n', '\r': '\\r', '\t': '\\t' }[character] || `\\u${character.charCodeAt(0).toString(16).padStart(4, '0')}`;
+        continue;
+      }
+    } else if (character === '"') inString = true;
+    result += character;
+  }
+  return result;
+}
+
 function parseReviewResponse(text, ids) {
   const response = text.trim().replace(/^\uFEFF/, '').replace(/^```(?:json)?\s*\n([\s\S]*?)\n```\s*$/, '$1');
-  return validateInsights(JSON.parse(response), ids);
+  return validateInsights(JSON.parse(escapeControlCharactersInStrings(response)), ids);
 }
 
 function runAiReview(options, selected, reports, filters, generated, output, warnings) {

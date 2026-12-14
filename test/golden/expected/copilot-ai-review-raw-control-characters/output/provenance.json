@@ -1,0 +1,43 @@
+{
+  "status": "complete",
+  "scriptVersion": "1.1.0",
+  "ccusageVersion": "Inherited; not recorded in original reports",
+  "nodeVersion": "__NODE_VERSION__",
+  "generatedAt": "__GENERATED_AT__",
+  "sourceReport": "/__TMP__/previous",
+  "authoredInsightsSource": null,
+  "aiReview": {
+    "generator": "Copilot CLI",
+    "requestedModel": "CLI default",
+    "requestedCreditLimit": null,
+    "inputBytes": 4206,
+    "sampling": {
+      "sampledMessageRecords": 5,
+      "omittedMessageRecords": 0,
+      "perExcerptCharacterLimit": 800
+    },
+    "usageOutput": {
+      "aiCredits": 0.25,
+      "model": "mock-model"
+    },
+    "note": "AI-review usage is separate from analyzed historical usage totals."
+  },
+  "warnings": [
+    "Ignored incomplete final line in /__TMP__/copilot-home/session-state/beta/events.jsonl; an active session may have been writing it."
+  ],
+  "snapshots": [
+    {
+      "agent": "copilot",
+      "id": "beta",
+      "sha256": "__SHA256__",
+      "eventCount": 9
+    },
+    {
+      "agent": "copilot",
+      "id": "alpha",
+      "sha256": "__SHA256__",
+      "eventCount": 17
+    }
+  ],
+  "limitations": "Original logs are not modified or copied into the report. Unselected subagent transcripts and OTel exports are excluded; embedded subagent receipts can still contribute cost. Imported reports may predate current log snapshots. Deleted worktrees need a saved explicit selection."
+}

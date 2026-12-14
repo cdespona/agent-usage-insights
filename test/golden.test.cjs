@@ -144,3 +144,6 @@ reviewScenario('codex-ai-review', { agent: 'codex', env: { GOLDEN_REVIEW_SESSION
 reviewScenario('all-agents-ai-review-with-codex', { agent: 'all', review: ['--review-agent', 'codex'] });
 reviewScenario('claude-ai-review-budget-exceeded', { agent: 'claude', env: { GOLDEN_REVIEW_MODE: 'error' }, status: 1 });
 reviewScenario('codex-ai-review-rejects-credit-limit', { agent: 'codex', review: ['--max-review-credits', '1'], status: 1 });
+
+// Regression: a real Copilot review put a literal line break inside a JSON string.
+reviewScenario('copilot-ai-review-raw-control-characters', { agent: 'copilot', env: { GOLDEN_REVIEW_MODE: 'raw-control-characters' } });
