@@ -1,0 +1,3 @@
+Generating fresh prose with Copilot CLI; this consumes AI credits.
+Done: /__TMP__/report/report.html
+JSON reports, analysis and provenance are in /__TMP__/report.

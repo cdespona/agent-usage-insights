@@ -54,7 +54,7 @@ const MOCK_COPILOT = `#!/usr/bin/env node
 const fs = require('node:fs');
 const args = process.argv.slice(2);
 if (args.includes('--help')) {
-  console.log('--available-tools --no-custom-instructions --disable-builtin-mcps --usage-output-file --sync-session --max-ai-credits');
+  console.log('--output-format --available-tools --no-custom-instructions --disable-builtin-mcps --usage-output-file --sync-session --max-ai-credits');
   process.exit(0);
 }
 fs.writeFileSync('mock-review-arguments.json', JSON.stringify(args, null, 2) + '\\n');
@@ -67,7 +67,21 @@ const reply = JSON.stringify({
 });
 // Real models sometimes emit literal line breaks and tabs inside JSON strings.
 const raw = 'dominates cost.' + String.fromCharCode(10) + String.fromCharCode(9) + 'Second line.';
-console.log(process.env.GOLDEN_REVIEW_MODE === 'raw-control-characters' ? reply.replace('dominates cost.', raw) : reply);
+const cited = reply.replace('"alpha"', JSON.stringify(process.env.GOLDEN_REVIEW_SESSION || 'alpha'));
+const content = process.env.GOLDEN_REVIEW_MODE === 'raw-control-characters' ? cited.replace('dominates cost.', raw) : cited;
+// Like the real CLI, text output is hard-wrapped at 100 columns even when piped,
+// which splits words and session IDs; JSONL output is not wrapped.
+if (args[args.indexOf('--output-format') + 1] !== 'json') {
+  console.log(content.match(/.{1,100}/g).join(String.fromCharCode(10)));
+  process.exit(0);
+}
+for (const event of [
+  { type: 'assistant.turn_start', data: {} },
+  { type: 'assistant.message_delta', data: { messageId: 'm1', deltaContent: content.slice(0, 20) } },
+  { type: 'assistant.message', data: { messageId: 'm1', content, toolRequests: [] } },
+  { type: 'assistant.turn_end', data: {} },
+  { type: 'result', exitCode: 0, usage: { totalApiDurationMs: 1200 } },
+]) console.log(JSON.stringify(event));
 `;
 
 const REVIEW_JSON = JSON.stringify({

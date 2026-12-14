@@ -147,3 +147,7 @@ reviewScenario('codex-ai-review-rejects-credit-limit', { agent: 'codex', review:
 
 // Regression: a real Copilot review put a literal line break inside a JSON string.
 reviewScenario('copilot-ai-review-raw-control-characters', { agent: 'copilot', env: { GOLDEN_REVIEW_MODE: 'raw-control-characters' } });
+
+// Regression: Copilot's text output wrapped a long session ID across two lines, so the
+// review cited an ID absent from the report. Reviews now read Copilot's JSONL output.
+reviewScenario('copilot-ai-review-long-session-ids', { agent: 'all', review: ['--review-agent', 'copilot'], env: { GOLDEN_REVIEW_SESSION: CODEX_SESSION } });

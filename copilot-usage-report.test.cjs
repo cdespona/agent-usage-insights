@@ -153,6 +153,27 @@ test('AI prose with literal line breaks or tabs inside strings is accepted, stru
   assert.throws(() => parseReviewResponse('{"summary":"a",\n"limits":"b" "findings":[]}', new Set()), SyntaxError);
 });
 
+test('session IDs split by line wrapping are rejoined; other references still fail', () => {
+  const id = '8b246e52-3ade-407a-a949-bc6a486467e4';
+  const reply = JSON.stringify({ summary: 's', limits: 'l', nextStep: 'n', findings: [{ title: 't', evidence: 'e', improvement: 'i', sessions: ['8b' + '\n' + id.slice(2)] }] });
+  assert.deepEqual(parseReviewResponse(reply, new Set([id])).findings[0].sessions, [id]);
+  assert.throws(() => parseReviewResponse(reply.replace('8b', '9c'), new Set([id])), /absent/);
+});
+
+test('Copilot review text comes from the last assistant message in its JSONL output', () => {
+  const { lastCopilotMessage } = require('./lib/reviewers.cjs');
+  const events = [
+    { type: 'assistant.message_delta', data: { messageId: 'a', deltaContent: 'partial' } },
+    { type: 'assistant.message', data: { messageId: 'a', content: 'first' } },
+    { type: 'tool.execution_start', data: {} },
+    { type: 'assistant.message', data: { messageId: 'b', content: [{ text: '{"summary":' }, '"x"}'] } },
+    { type: 'assistant.message', data: { messageId: 'c', content: '' } },
+    { type: 'result', exitCode: 0 },
+  ];
+  assert.equal(lastCopilotMessage(events.map(event => JSON.stringify(event)).join('\n') + '\nnot json\n'), '{"summary":"x"}');
+  assert.throws(() => lastCopilotMessage('{"summary":"plain text output"}\n'), /no assistant message/);
+});
+
 test('AI prose parsing is strict and checks cited sessions', () => {
   const insights = { summary: 'summary', limits: 'limits', nextStep: 'next', findings: [] };
   assert.equal(parseReviewResponse('```json\n' + JSON.stringify(insights) + '\n```', new Set(['s'])).summary, 'summary');
@@ -166,14 +187,16 @@ function mockCopilot(tmp, mode = 'valid') {
 const fs=require('fs');
 const args=process.argv.slice(2);
 if(args.includes('--help')){
- console.log('--available-tools --no-custom-instructions --disable-builtin-mcps --usage-output-file --sync-session --max-ai-credits');process.exit(0);
+ console.log('--output-format --available-tools --no-custom-instructions --disable-builtin-mcps --usage-output-file --sync-session --max-ai-credits');process.exit(0);
 }
 fs.appendFileSync('review-attempts.txt','call\\n');
 fs.writeFileSync('review-arguments.json',JSON.stringify(args));
 if(${JSON.stringify(mode)}==='failure'){console.error('quota exhausted');process.exit(2);}
 if(${JSON.stringify(mode)}==='invalid'){console.log('not JSON');process.exit(0);}
 fs.writeFileSync(args[args.indexOf('--usage-output-file')+1],JSON.stringify({aiCredits:0.1}));
-console.log(JSON.stringify({summary:'Model-authored review',limits:'Sampled evidence only',nextStep:'Review one slice',findings:[{title:'Test focus',evidence:'One session',improvement:'Clarify scope',sessions:['s']}]}));
+const reply=JSON.stringify({summary:'Model-authored review',limits:'Sampled evidence only',nextStep:'Review one slice',findings:[{title:'Test focus',evidence:'One session',improvement:'Clarify scope',sessions:['s']}]});
+console.log(JSON.stringify({type:'assistant.message',data:{messageId:'m1',content:reply}}));
+console.log(JSON.stringify({type:'result',exitCode:0}));
 `;
   fs.writeFileSync(path.join(bin, 'copilot'), code, { mode: 0o700 });
   return bin;

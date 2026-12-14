@@ -1,1 +1,5 @@
-{"summary":"Mock review: the billing refactor dominates cost.","limits":"Mock review over sampled synthetic excerpts.","findings":[{"title":"Late layering feedback","evidence":"alpha asked to move responsibilities.","improvement":"Agree on layers first.","sessions":["alpha"]}],"nextStep":"Pilot a layering checklist."}
+{"type":"assistant.turn_start","data":{}}
+{"type":"assistant.message_delta","data":{"messageId":"m1","deltaContent":"{\"summary\":\"Mock rev"}}
+{"type":"assistant.message","data":{"messageId":"m1","content":"{\"summary\":\"Mock review: the billing refactor dominates cost.\",\"limits\":\"Mock review over sampled synthetic excerpts.\",\"findings\":[{\"title\":\"Late layering feedback\",\"evidence\":\"alpha asked to move responsibilities.\",\"improvement\":\"Agree on layers first.\",\"sessions\":[\"alpha\"]}],\"nextStep\":\"Pilot a layering checklist.\"}","toolRequests":[]}}
+{"type":"assistant.turn_end","data":{}}
+{"type":"result","exitCode":0,"usage":{"totalApiDurationMs":1200}}
