@@ -1,10 +1,12 @@
 [
   {
+    "agent": "copilot",
     "id": "beta",
     "name": "Fix the rebase conflicts <img src=x onerror=\"window.__xss=1\"></script> on the wrong branch",
     "cwd": "/__TMP__/workspace/billing-service/packages/api"
   },
   {
+    "agent": "copilot",
     "id": "alpha",
     "name": "Refactor billing layer and tests",
     "cwd": "/__TMP__/workspace/billing-service"

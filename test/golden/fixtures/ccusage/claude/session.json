@@ -1,0 +1,55 @@
+{
+  "sessions": [
+    {
+      "cacheCreationTokens": 2500,
+      "cacheReadTokens": 4800,
+      "firstActivity": "2026-12-06T09:00:05.000Z",
+      "inputTokens": 45,
+      "lastActivity": "2026-12-07T10:00:00.000Z",
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 500,
+          "cacheReadTokens": 4500,
+          "cost": 0.00894,
+          "inputTokens": 13,
+          "modelName": "claude-opus-4-5-20251101",
+          "outputTokens": 140
+        },
+        {
+          "cacheCreationTokens": 2000,
+          "cacheReadTokens": 0,
+          "cost": 0.008136000000000001,
+          "inputTokens": 12,
+          "modelName": "claude-sonnet-4-5-20250929",
+          "outputTokens": 40
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 300,
+          "cost": 0.00009999999999999999,
+          "inputTokens": 20,
+          "modelName": "claude-haiku-4-5-20251001",
+          "outputTokens": 10
+        }
+      ],
+      "modelsUsed": [
+        "claude-sonnet-4-5-20250929",
+        "claude-opus-4-5-20251101",
+        "claude-haiku-4-5-20251001"
+      ],
+      "outputTokens": 190,
+      "projectPath": "-workspace-billing-service",
+      "sessionId": "c0ffee00-0000-4000-8000-000000000001",
+      "totalCost": 0.017176,
+      "totalTokens": 7535
+    }
+  ],
+  "totals": {
+    "cacheCreationTokens": 2500,
+    "cacheReadTokens": 4800,
+    "inputTokens": 45,
+    "outputTokens": 190,
+    "totalCost": 0.017176,
+    "totalTokens": 7535
+  }
+}

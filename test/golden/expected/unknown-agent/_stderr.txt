@@ -1,0 +1,1 @@
+Error: Unsupported agent cursor. Choose one of: copilot, claude, codex, all.

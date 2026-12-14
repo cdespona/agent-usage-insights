@@ -1,0 +1,1 @@
+Warning: Ignored incomplete final line in /__TMP__/copilot-home/session-state/beta/events.jsonl; an active session may have been writing it.

@@ -2,5 +2,8 @@
   "repo": "/__TMP__/workspace/billing-service",
   "since": "20261201",
   "until": "20261210",
-  "timezone": "Europe/Madrid"
+  "timezone": "Europe/Madrid",
+  "agents": [
+    "copilot"
+  ]
 }

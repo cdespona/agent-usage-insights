@@ -15,7 +15,16 @@ const EXPECTED = path.join(ROOT, 'test', 'golden', 'expected');
 const UPDATE = process.env.UPDATE_GOLDEN === '1';
 const TIMEZONE = 'Europe/Madrid';
 // Fixed modification times keep the newest-first session ordering stable.
-const MTIMES = { alpha: '2026-12-03T10:05:00Z', beta: '2026-12-05T11:06:00Z', gamma: '2026-12-04T09:02:00Z', delta: '2026-11-20T09:02:00Z' };
+const MTIMES = {
+  'copilot-home/session-state/alpha/events.jsonl': '2026-12-03T10:05:00Z',
+  'copilot-home/session-state/beta/events.jsonl': '2026-12-05T11:06:00Z',
+  'copilot-home/session-state/gamma/events.jsonl': '2026-12-04T09:02:00Z',
+  'copilot-home/session-state/delta/events.jsonl': '2026-11-20T09:02:00Z',
+  'claude-home/projects/-workspace-billing-service/c0ffee00-0000-4000-8000-000000000001.jsonl': '2026-12-07T10:00:05Z',
+  'codex-home/sessions/2026/12/08/rollout-2026-12-08T09-00-00-01a2b3c4-0000-7000-8000-000000000001.jsonl': '2026-12-09T11:00:35Z',
+  'codex-home/sessions/2026/12/09/rollout-2026-12-09T15-30-00-01a2b3c4-0000-7000-8000-000000000002.jsonl': '2026-12-09T15:30:15Z',
+};
+const HOMES = { COPILOT_HOME: 'copilot-home', CLAUDE_CONFIG_DIR: 'claude-home', CODEX_HOME: 'codex-home' };
 
 const MOCK_NPX = `#!/usr/bin/env node
 'use strict';
@@ -24,16 +33,20 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const args = process.argv.slice(2);
 const [, pkg, agent, command] = args;
-const root = path.join(process.env.COPILOT_HOME, 'session-state');
-const staged = fs.readdirSync(root).sort().map(id => {
-  const content = fs.readFileSync(path.join(root, id, 'events.jsonl'));
-  return { id, sha256: crypto.createHash('sha256').update(content).digest('hex'), lines: content.toString().split('\\n').filter(Boolean).length };
+const homes = { copilot: 'COPILOT_HOME', claude: 'CLAUDE_CONFIG_DIR', codex: 'CODEX_HOME' };
+if (pkg !== 'ccusage@20.1.3' || !homes[agent]) { console.error('unexpected ccusage invocation: ' + args.join(' ')); process.exit(3); }
+const root = process.env[homes[agent]];
+const walk = (directory, prefix = '') => fs.readdirSync(directory, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name)).flatMap(entry =>
+  entry.isDirectory() ? walk(path.join(directory, entry.name), prefix + entry.name + '/') : [prefix + entry.name]);
+// Everything ccusage would read: the staged snapshot files, with hashes and line counts.
+const staged = walk(root).map(file => {
+  const content = fs.readFileSync(path.join(root, file));
+  return { file, sha256: crypto.createHash('sha256').update(content).digest('hex'), lines: content.toString().split('\\n').filter(Boolean).length };
 });
-fs.appendFileSync(process.env.GOLDEN_STAGED_LOG, JSON.stringify({ command, staged }) + '\\n');
-console.error('mock ccusage: ' + args.join(' '));
-console.error('mock ccusage staged: ' + staged.map(item => item.id + ' (' + item.lines + ' lines)').join(', '));
-if (pkg !== 'ccusage@20.1.3' || agent !== 'copilot') { console.error('unexpected ccusage invocation'); process.exit(3); }
-process.stdout.write(fs.readFileSync(path.join(process.env.GOLDEN_CCUSAGE_DIR, command + '.json')));
+fs.appendFileSync(process.env.GOLDEN_STAGED_LOG, JSON.stringify({ agent, command, staged }) + '\\n');
+console.error('mock ccusage: ' + args.join(' ') + ' (telemetry disabled: ' + (process.env.CCUSAGE_TELEMETRY_DISABLED === '1') + ')');
+console.error('mock ccusage staged: ' + staged.map(item => item.file + ' (' + item.lines + ' lines)').join(', '));
+process.stdout.write(fs.readFileSync(path.join(process.env.GOLDEN_CCUSAGE_DIR, agent, command + '.json')));
 `;
 
 const MOCK_COPILOT = `#!/usr/bin/env node
@@ -72,8 +85,8 @@ function walk(directory, prefix = '') {
   });
 }
 
-function copyFixtureHome(target, replacements) {
-  const source = path.join(FIXTURES, 'copilot-home');
+function copyFixtureHome(name, target, replacements) {
+  const source = path.join(FIXTURES, name);
   for (const file of walk(source)) {
     const from = path.join(source, file), to = path.join(target, file);
     let text = fs.readFileSync(from, 'utf8');
@@ -81,14 +94,14 @@ function copyFixtureHome(target, replacements) {
     fs.mkdirSync(path.dirname(to), { recursive: true });
     fs.writeFileSync(to, text);
   }
-  for (const [id, time] of Object.entries(MTIMES)) {
-    const file = path.join(target, 'session-state', id, 'events.jsonl');
-    fs.utimesSync(file, new Date(time), new Date(time));
+  for (const [file, time] of Object.entries(MTIMES)) {
+    if (file.startsWith(`${name}/`)) fs.utimesSync(path.join(target, file.slice(name.length + 1)), new Date(time), new Date(time));
   }
 }
 
-// One sandbox per test: fixture home, two Git repositories, mock binaries.
-function createSandbox() {
+// One sandbox per test: fixture homes for every agent, two Git repositories, mock binaries.
+// `without` lists agent home variables whose logs are absent on this simulated machine.
+function createSandbox({ without = [] } = {}) {
   const tmp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'golden-')));
   const repo = path.join(tmp, 'workspace', 'billing-service');
   const outside = path.join(tmp, 'workspace', 'other-service');
@@ -96,8 +109,12 @@ function createSandbox() {
     fs.mkdirSync(path.join(directory, 'packages', 'api'), { recursive: true });
     git(['init', '-q', directory]);
   }
-  const home = path.join(tmp, 'copilot-home');
-  copyFixtureHome(home, { __REPO__: repo, __OUTSIDE__: outside });
+  const homes = {};
+  for (const [variable, name] of Object.entries(HOMES)) {
+    homes[variable] = path.join(tmp, name);
+    if (!without.includes(variable)) copyFixtureHome(name, homes[variable], { __REPO__: repo, __OUTSIDE__: outside });
+  }
+  const home = homes.COPILOT_HOME;
   const bin = path.join(tmp, 'bin');
   writeExecutable(bin, 'npx', MOCK_NPX);
   writeExecutable(bin, 'copilot', MOCK_COPILOT);
@@ -107,7 +124,7 @@ function createSandbox() {
       cwd, encoding: 'utf8', input: '',
       env: {
         PATH: `${bin}${path.delimiter}${process.env.PATH}`, HOME: tmp, TZ: TIMEZONE, LANG: 'C',
-        COPILOT_HOME: home, GOLDEN_CCUSAGE_DIR: path.join(FIXTURES, 'ccusage-copilot'), GOLDEN_STAGED_LOG: stagedLog,
+        ...homes, GOLDEN_CCUSAGE_DIR: path.join(FIXTURES, 'ccusage'), GOLDEN_STAGED_LOG: stagedLog,
       },
     });
     if (result.error) throw result.error;

@@ -1,0 +1,70 @@
+{
+  "sessions": [
+    {
+      "cacheCreationTokens": 200,
+      "cacheReadTokens": 4500,
+      "costUSD": 0.019862499999999998,
+      "directory": "2026/12/08",
+      "inputTokens": 4300,
+      "lastActivity": "2026-12-09T11:00:30.001Z",
+      "models": {
+        "gpt-5.2": {
+          "cacheCreationTokens": 200,
+          "cacheReadTokens": 3500,
+          "inputTokens": 1300,
+          "isFallback": false,
+          "outputTokens": 500,
+          "reasoningOutputTokens": 60,
+          "totalTokens": 5500
+        },
+        "gpt-5.2-codex": {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 1000,
+          "inputTokens": 3000,
+          "isFallback": false,
+          "outputTokens": 300,
+          "reasoningOutputTokens": 120,
+          "totalTokens": 4300
+        }
+      },
+      "outputTokens": 800,
+      "reasoningOutputTokens": 180,
+      "sessionFile": "rollout-2026-12-08T09-00-00-01a2b3c4-0000-7000-8000-000000000001",
+      "sessionId": "2026/12/08/rollout-2026-12-08T09-00-00-01a2b3c4-0000-7000-8000-000000000001",
+      "totalTokens": 9800
+    },
+    {
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 500,
+      "costUSD": 0.0029375,
+      "directory": "2026/12/09",
+      "inputTokens": 1500,
+      "lastActivity": "2026-12-09T15:30:10.000Z",
+      "models": {
+        "gpt-5-codex": {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 500,
+          "inputTokens": 1500,
+          "isFallback": false,
+          "outputTokens": 100,
+          "reasoningOutputTokens": 40,
+          "totalTokens": 2100
+        }
+      },
+      "outputTokens": 100,
+      "reasoningOutputTokens": 40,
+      "sessionFile": "rollout-2026-12-09T15-30-00-01a2b3c4-0000-7000-8000-000000000002",
+      "sessionId": "2026/12/09/rollout-2026-12-09T15-30-00-01a2b3c4-0000-7000-8000-000000000002",
+      "totalTokens": 2100
+    }
+  ],
+  "totals": {
+    "cacheCreationTokens": 200,
+    "cacheReadTokens": 5000,
+    "costUSD": 0.022799999999999997,
+    "inputTokens": 5800,
+    "outputTokens": 900,
+    "reasoningOutputTokens": 220,
+    "totalTokens": 11900
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "sessions": [
+    {
+      "sessionId": "2026/12/08/rollout-2026-12-08T09-00-00-01a2b3c4-0000-7000-8000-000000000001",
+      "lastActivity": "2026-12-09T11:00:30.001Z",
+      "inputTokens": 4300,
+      "outputTokens": 800,
+      "cacheCreationTokens": 200,
+      "cacheReadTokens": 4500,
+      "reasoningOutputTokens": 180,
+      "totalTokens": 9800,
+      "totalCost": 0.019862499999999998,
+      "modelsUsed": [
+        "gpt-5.2",
+        "gpt-5.2-codex"
+      ],
+      "modelBreakdowns": [
+        {
+          "modelName": "unknown",
+          "inputTokens": 4300,
+          "outputTokens": 800,
+          "cacheCreationTokens": 200,
+          "cacheReadTokens": 4500,
+          "cost": 0.019862499999999998
+        }
+      ],
+      "agent": "codex"
+    },
+    {
+      "sessionId": "2026/12/09/rollout-2026-12-09T15-30-00-01a2b3c4-0000-7000-8000-000000000002",
+      "lastActivity": "2026-12-09T15:30:10.000Z",
+      "inputTokens": 1500,
+      "outputTokens": 100,
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 500,
+      "reasoningOutputTokens": 40,
+      "totalTokens": 2100,
+      "totalCost": 0.0029375,
+      "modelsUsed": [
+        "gpt-5-codex"
+      ],
+      "modelBreakdowns": [
+        {
+          "modelName": "gpt-5-codex",
+          "inputTokens": 1500,
+          "outputTokens": 100,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 500,
+          "cost": 0.0029375
+        }
+      ],
+      "agent": "codex"
+    }
+  ],
+  "totals": {
+    "inputTokens": 5800,
+    "outputTokens": 900,
+    "cacheCreationTokens": 200,
+    "cacheReadTokens": 5000,
+    "reasoningOutputTokens": 220,
+    "totalTokens": 11900,
+    "totalCost": 0.022799999999999997
+  }
+}

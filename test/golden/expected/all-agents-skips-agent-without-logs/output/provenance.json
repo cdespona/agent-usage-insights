@@ -1,0 +1,34 @@
+{
+  "status": "complete",
+  "scriptVersion": "1.1.0",
+  "ccusageVersion": "20.1.3",
+  "nodeVersion": "__NODE_VERSION__",
+  "generatedAt": "__GENERATED_AT__",
+  "sourceReport": null,
+  "authoredInsightsSource": null,
+  "aiReview": null,
+  "warnings": [
+    "Ignored incomplete final line in /__TMP__/copilot-home/session-state/beta/events.jsonl; an active session may have been writing it."
+  ],
+  "snapshots": [
+    {
+      "agent": "copilot",
+      "id": "beta",
+      "sha256": "__SHA256__",
+      "eventCount": 9
+    },
+    {
+      "agent": "copilot",
+      "id": "alpha",
+      "sha256": "__SHA256__",
+      "eventCount": 17
+    },
+    {
+      "agent": "claude",
+      "id": "c0ffee00-0000-4000-8000-000000000001",
+      "sha256": "__SHA256__",
+      "eventCount": 16
+    }
+  ],
+  "limitations": "Original logs are not modified or copied into the report. Unselected subagent transcripts and OTel exports are excluded; embedded subagent receipts can still contribute cost. Imported reports may predate current log snapshots. Deleted worktrees need a saved explicit selection."
+}

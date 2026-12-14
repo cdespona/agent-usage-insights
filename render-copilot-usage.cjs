@@ -2,18 +2,24 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, character => `&#${character.charCodeAt(0)};`);
+}
+
 function render(data) {
 if (!Array.isArray(data.sessions.sessions) || !Array.isArray(data.daily.daily) ||
     !Array.isArray(data.selected) || !data.sessions.totals) {
   throw new Error('Unexpected ccusage report format.');
 }
-const encoded = JSON.stringify(data).replace(/</g, '\\u003c');
+const agents = Array.isArray(data.agents) && data.agents.length ? data.agents : [{ id: 'copilot', label: 'Copilot' }];
+const product = agents.map(agent => agent.label).join(' + ');
+const encoded = JSON.stringify({ ...data, agents }).replace(/</g, '\\u003c');
 const html = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Copilot usage overview</title>
+<title>${escapeHtml(product)} usage overview</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#0d1117;color:#e6edf3}
 *{box-sizing:border-box}body{margin:0;padding:32px;max-width:1400px;margin-inline:auto}
@@ -25,7 +31,7 @@ p{line-height:1.6}.muted,small{color:#9da7b3}.eyebrow{color:#79c0ff;font-size:12
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
 .bar-row{display:grid;grid-template-columns:145px 1fr 75px;align-items:center;gap:12px;margin:14px 0;font-size:13px}
 .track{height:14px;background:#21262d;border-radius:4px;overflow:hidden}
-.bar{height:100%;background:#58a6ff;border-radius:4px}.models .bar{background:#a5a0ff}
+.bar{height:100%;background:#58a6ff;border-radius:4px}.models .bar{background:#a5a0ff}.agents .bar{background:#3fb950}
 .amount{text-align:right;font-variant-numeric:tabular-nums}
 .notice{border-left:3px solid #d29922;padding:0 16px;color:#c9d1d9;font-size:13px;margin:22px 0}
 .controls{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
@@ -45,11 +51,12 @@ footer{font-size:12px;color:#9da7b3;margin-top:24px}
 </style>
 </head>
 <body>
-<header><div class="eyebrow">Local Copilot analytics</div><h1 id="title"></h1><p class="muted" id="scope"></p></header>
+<header><div class="eyebrow">Local ${escapeHtml(product)} analytics</div><h1 id="title"></h1><p class="muted" id="scope"></p></header>
 <div class="cards" id="cards"></div>
 <p class="notice" id="coverage"></p>
 <div class="grid">
 <section class="panel"><h2>Daily cost</h2><div id="daily"></div><p class="muted"><small>Only dates with reported usage are shown. Missing dates are not proof of zero usage.</small></p></section>
+<section class="panel agents" id="agents-panel" hidden><h2>Cost by agent</h2><div id="agent-costs"></div><p class="muted"><small>Session costs grouped by the agent whose logs they came from.</small></p></section>
 <section class="panel models"><h2>Cost by model</h2><div id="models"></div><p class="muted"><small>"unknown" represents unattributed cost reported by ccusage.</small></p></section>
 </div>
 <section class="panel findings" id="findings" hidden><h2>Where effort may be leaking</h2><p id="analysis-summary"></p><p class="muted" id="analysis-limits"></p><div id="finding-list"></div><p class="notice" id="next-step"></p></section>
@@ -97,7 +104,8 @@ for(const s of sessions)for(const m of s.modelBreakdowns||[]){
   stored+=m.storedCost||0;estimated+=m.cost-(m.storedCost||0);
 }
 const total=data.sessions.totals;
-document.getElementById('title').textContent=data.filters.repo.split('/').filter(Boolean).pop()+' / Copilot usage';
+document.getElementById('title').textContent=data.filters.repo.split('/').filter(Boolean).pop()+' / '+data.agents.map(agent=>agent.label).join(' + ')+' usage';
+const agentLabels=new Map(data.agents.map(agent=>[agent.id,agent.label]));const multiAgent=data.agents.length>1;
 function date(value){return value.slice(0,4)+'-'+value.slice(4,6)+'-'+value.slice(6,8)}
 document.getElementById('scope').textContent=date(data.filters.since)+' to '+date(data.filters.until)+' (inclusive) | '+data.filters.timezone+' | Repository and matching Git worktrees';
 function element(tag,text,className){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node}
@@ -143,6 +151,10 @@ function bars(id,rows){
 }
 bars('daily',data.daily.daily.map(row=>({name:row.date,cost:row.totalCost})));
 bars('models',[...models.values()].sort((a,b)=>b.cost-a.cost));
+if(multiAgent){
+ document.getElementById('agents-panel').hidden=false;
+ bars('agent-costs',data.agents.map(agent=>({name:agent.label,cost:sessions.filter(s=>(s.agent||'copilot')===agent.id).reduce((sum,s)=>sum+s.totalCost,0)})).sort((a,b)=>b.cost-a.cost));
+}
 if(data.analysis?.telemetry){
  const telemetry=data.analysis.telemetry;
  document.getElementById('telemetry').hidden=false;
@@ -180,7 +192,7 @@ function render(){
  document.getElementById('visible').textContent=selected.length+' sessions shown | '+usd.format(selected.reduce((sum,s)=>sum+s.totalCost,0))+' in this selection'+(model?' (whole-session costs, including other models)':'');
  const body=document.getElementById('rows');body.replaceChildren();
  for(const s of selected){
-  const row=element('tr');row.id='session-'+s.sessionId;const title=element('td');title.append(element('div',names.get(s.sessionId)||s.sessionId),element('small',s.sessionId));
+  const row=element('tr');row.id='session-'+s.sessionId;const title=element('td');title.append(element('div',names.get(s.sessionId)||s.sessionId),element('small',(multiAgent?(agentLabels.get(s.agent)||s.agent)+' · ':'')+s.sessionId));
   const activity=new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:data.filters.timezone}).format(new Date(s.lastActivity));
   title.append(element('small','Last reported activity: '+activity));
   row.append(title,element('td',(s.modelsUsed||[]).join(', ')),element('td',compact.format(s.totalTokens),'number'),element('td',s.messageCount===undefined?'Not recorded':count.format(s.messageCount),'number'),element('td',usd.format(s.totalCost),'number'));body.append(row);

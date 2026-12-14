@@ -1,9 +1,9 @@
 # Agent Usage Insights
 
-A local reporting toolkit for **GitHub Copilot CLI** usage. Despite the repository
-name, other agents are not currently supported. The Node CLI produces a
-self-contained HTML report and structured measurements from selected local
-Copilot sessions.
+A local reporting toolkit for coding-agent usage: **GitHub Copilot CLI**,
+**Claude Code** and **Codex**. The Node CLI produces a self-contained HTML
+report and structured measurements from selected local sessions of one agent,
+or of all of them combined.
 
 ## Requirements and setup
 
@@ -16,16 +16,29 @@ may download the package and model-pricing data.
 
 ```sh
 node copilot-usage-report.cjs "$HOME/code/my-project" 20260101 20260131
+node copilot-usage-report.cjs "$HOME/code/my-project" 20260101 20260131 --agent claude
+node copilot-usage-report.cjs "$HOME/code/my-project" 20260101 20260131 --agent all
 ```
 
 Dates are inclusive, in the local timezone, and use `YYYYMMDD`. `--agent`
-names whose logs to analyze; `copilot` is the default and, for now, the only
-supported value. It cannot be combined with `--from`. Choose matching
+names whose logs to analyze: `copilot` (the default), `claude`, `codex`, or
+`all`, which combines every agent with matching sessions into one report (an
+agent with no logs on the machine is skipped with a note). It cannot be
+combined with `--from`, which reuses the agents of the saved selection. Choose matching
 sessions from the interactive picker, or add `--all` to select all matches
 (required for noninteractive runs). The CLI matches session paths within the
 repository and existing linked worktrees via Git's common directory. A deleted
 worktree may not be identifiable unless a saved selection is reused. Set
-`COPILOT_HOME` if logs are not under `~/.copilot`.
+`COPILOT_HOME`, `CLAUDE_CONFIG_DIR` or `CODEX_HOME` if logs are not under
+`~/.copilot`, `~/.claude` or `~/.codex`.
+
+| Agent | Logs read | Costs | Notes |
+| --- | --- | --- | --- |
+| Copilot | `session-state/<id>/events.jsonl` | Recorded credits, plus ccusage estimates | Tool, skill, catalog, auto-mode and credit-component data |
+| Claude Code | `projects/<project>/<session>.jsonl` and its `subagents/` | ccusage token-price estimates | Subagent usage counts toward its parent session but not as model switches; skill body sizes are unknown |
+| Codex | `sessions/YYYY/MM/DD/rollout-*.jsonl` | ccusage token-price estimates | A multi-model session's cost is reported as `unknown`; skill use is counted only when a command read a `SKILL.md` |
+
+ccusage runs with `CCUSAGE_TELEMETRY_DISABLED=1`, so it sends no usage ping.
 
 The CLI snapshots complete selected logs, including pre-window cumulative
 baselines, and filters measurements by date. It does not modify source logs.

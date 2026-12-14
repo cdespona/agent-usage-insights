@@ -1,0 +1,15 @@
+{
+  "summary": "Authored summary: most cost sits in the billing refactor.",
+  "limits": "Authored from two synthetic sessions only.",
+  "findings": [
+    {
+      "title": "Layering feedback arrived after implementation started",
+      "evidence": "The user asked to move responsibilities to the proper layer.",
+      "improvement": "Agree on layer boundaries before the first edit.",
+      "sessions": [
+        "alpha"
+      ]
+    }
+  ],
+  "nextStep": "Review one slice before expanding the refactor."
+}
