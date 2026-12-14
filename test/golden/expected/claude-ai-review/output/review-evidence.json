@@ -1,0 +1,177 @@
+{
+  "scope": "Selected reported sessions only. Dialogue snippets are sampled, not complete transcripts. Assistant statements are claims, not independently verified outcomes.",
+  "filters": {
+    "repo": "/__TMP__/workspace/billing-service",
+    "since": "20261201",
+    "until": "20261210",
+    "timezone": "Europe/Madrid",
+    "agents": [
+      "claude"
+    ]
+  },
+  "totals": {
+    "cacheCreationTokens": 2500,
+    "cacheReadTokens": 4800,
+    "inputTokens": 45,
+    "outputTokens": 190,
+    "totalCost": 0.017176,
+    "totalTokens": 7535
+  },
+  "sessions": [
+    {
+      "agent": "claude",
+      "id": "c0ffee00-0000-4000-8000-000000000001",
+      "name": "Split invoice service into layers",
+      "cost": 0.017176,
+      "tokens": 7535,
+      "firstActivity": "2026-12-06T09:00:05.000Z",
+      "lastActivity": "2026-12-07T10:00:00.000Z"
+    }
+  ],
+  "measurements": {
+    "records": 4,
+    "creditRecords": 0,
+    "recordedCost": 0,
+    "reportCost": 0.017176,
+    "difference": 0.017176,
+    "toolCalls": 5,
+    "completed": 5,
+    "failed": 1,
+    "timingPairs": 5,
+    "missingStarts": 0,
+    "autoSelections": 0,
+    "switchCount": 1,
+    "switchCost": 0,
+    "componentRecords": 0,
+    "toolTokenRecords": 0,
+    "totalInput": 7345,
+    "toolTokens": 0,
+    "catalogSessions": 1
+  },
+  "tools": [
+    {
+      "name": "Read",
+      "calls": 1,
+      "completed": 1,
+      "failed": 0,
+      "unmatchedStarts": 0,
+      "durationMs": 3000
+    },
+    {
+      "name": "Bash",
+      "calls": 1,
+      "completed": 1,
+      "failed": 1,
+      "unmatchedStarts": 0,
+      "durationMs": 33000
+    },
+    {
+      "name": "Skill",
+      "calls": 1,
+      "completed": 1,
+      "failed": 0,
+      "unmatchedStarts": 0,
+      "durationMs": 2000
+    },
+    {
+      "name": "Task",
+      "calls": 1,
+      "completed": 1,
+      "failed": 0,
+      "unmatchedStarts": 0,
+      "durationMs": 60000
+    },
+    {
+      "name": "Grep",
+      "calls": 1,
+      "completed": 1,
+      "failed": 0,
+      "unmatchedStarts": 0,
+      "durationMs": 2000
+    }
+  ],
+  "modelCosts": [
+    {
+      "model": "claude-sonnet-4-5-20250929",
+      "calls": 1,
+      "recordedCost": 0,
+      "unpricedCalls": 1
+    },
+    {
+      "model": "claude-opus-4-5-20251101",
+      "calls": 2,
+      "recordedCost": 0,
+      "unpricedCalls": 2
+    },
+    {
+      "model": "claude-haiku-4-5-20251001",
+      "calls": 1,
+      "recordedCost": 0,
+      "unpricedCalls": 1
+    }
+  ],
+  "modelSwitches": [
+    {
+      "session": "c0ffee00-0000-4000-8000-000000000001",
+      "from": "claude-sonnet-4-5-20250929",
+      "to": "claude-opus-4-5-20251101",
+      "cost": null,
+      "cacheWrite": 500,
+      "cacheRead": 2000,
+      "timestamp": "2026-12-06T09:01:00Z"
+    }
+  ],
+  "skills": {
+    "summary": "Historical catalogs were retained for 1 locally analyzed sessions: 156-156 characters; 2 distinct advertised skills. 1 have no recorded invocation in the date window. Catalog metadata may precede that window.",
+    "loaded": [
+      {
+        "name": "tdd",
+        "invocations": 1,
+        "sessions": 1,
+        "bodyCharacters": null,
+        "minBodyCharacters": null
+      }
+    ],
+    "unused": [
+      "release-notes"
+    ],
+    "limits": "Character counts are not token counts or dollar amounts. The body column shows the largest recorded body length; missing lengths are unknown. Invocations include inline and reference-based records, not a count of fresh copies in every model request. A skill loaded before the window can remain in context without an in-window invocation.",
+    "recommendation": "Unused skills normally contribute advertised metadata, not their full bodies. Review large, broadly triggered skills, shorten descriptions, and load detailed resources only when needed. Use /skills to disable irrelevant skills and compare fresh sessions. No exact per-skill savings are calculated."
+  },
+  "heuristicSignals": [
+    {
+      "title": "Architectural correction signals (keyword heuristic)",
+      "sessions": [
+        "c0ffee00-0000-4000-8000-000000000001"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "session": "c0ffee00-0000-4000-8000-000000000001",
+      "messages": [
+        {
+          "role": "user",
+          "timestamp": "2026-12-06T09:00:00Z",
+          "text": "The invoice service is a god class; split responsibilities into the proper layer."
+        },
+        {
+          "role": "assistant",
+          "timestamp": "2026-12-06T09:03:01Z",
+          "text": "No response requested."
+        },
+        {
+          "role": "assistant",
+          "timestamp": "2026-12-07T10:00:00Z",
+          "text": "Split done. [code block omitted]"
+        }
+      ]
+    }
+  ],
+  "missingTranscripts": [],
+  "sampling": {
+    "sampledMessageRecords": 3,
+    "omittedMessageRecords": 1,
+    "perExcerptCharacterLimit": 800
+  }
+}

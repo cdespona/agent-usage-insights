@@ -1,0 +1,17 @@
+{
+  "args": [
+    "--print",
+    "<prompt>",
+    "--output-format",
+    "json",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "promptHeader": "Analyze the following observational Claude Code usage data, not a source code repository.",
+  "cwdIsEmpty": true
+}

@@ -123,3 +123,24 @@ scenario('unknown-agent', sandbox => {
   assert.equal(result.status, 1);
   compareGolden('unknown-agent', capture(result, output, sandbox));
 });
+
+const CLAUDE_SESSION = 'c0ffee00-0000-4000-8000-000000000001';
+const CODEX_SESSION = '2026/12/08/rollout-2026-12-08T09-00-00-01a2b3c4-0000-7000-8000-000000000001';
+
+function reviewScenario(name, { agent, review = [], env = {}, status = 0 }) {
+  scenario(name, sandbox => {
+    const previous = path.join(sandbox.tmp, 'previous');
+    newReport(sandbox, previous, ['--agent', agent]);
+    const output = path.join(sandbox.tmp, 'report');
+    const result = sandbox.run(['--from', previous, '--ai-review', ...review, '--output', output], { env });
+    assert.equal(result.status, status, result.stderr);
+    compareGolden(name, capture(result, output, sandbox));
+    if (status === 0) assert.equal(JSON.parse(sandbox.reviewRun() || '{"cwdIsEmpty":true}').cwdIsEmpty, true);
+  });
+}
+
+reviewScenario('claude-ai-review', { agent: 'claude', review: ['--review-model', 'sonnet', '--max-review-credits', '0.5'], env: { GOLDEN_REVIEW_SESSION: CLAUDE_SESSION } });
+reviewScenario('codex-ai-review', { agent: 'codex', env: { GOLDEN_REVIEW_SESSION: CODEX_SESSION } });
+reviewScenario('all-agents-ai-review-with-codex', { agent: 'all', review: ['--review-agent', 'codex'] });
+reviewScenario('claude-ai-review-budget-exceeded', { agent: 'claude', env: { GOLDEN_REVIEW_MODE: 'error' }, status: 1 });
+reviewScenario('codex-ai-review-rejects-credit-limit', { agent: 'codex', review: ['--max-review-credits', '1'], status: 1 });

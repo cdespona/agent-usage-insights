@@ -1,0 +1,198 @@
+{
+  "scope": "Selected reported sessions only. Dialogue snippets are sampled, not complete transcripts. Assistant statements are claims, not independently verified outcomes.",
+  "filters": {
+    "repo": "/__TMP__/workspace/billing-service",
+    "since": "20261201",
+    "until": "20261210",
+    "timezone": "Europe/Madrid",
+    "agents": [
+      "codex"
+    ]
+  },
+  "totals": {
+    "inputTokens": 5800,
+    "outputTokens": 900,
+    "cacheCreationTokens": 200,
+    "cacheReadTokens": 5000,
+    "reasoningOutputTokens": 220,
+    "totalTokens": 11900,
+    "totalCost": 0.022799999999999997
+  },
+  "sessions": [
+    {
+      "agent": "codex",
+      "id": "2026/12/08/rollout-2026-12-08T09-00-00-01a2b3c4-0000-7000-8000-000000000001",
+      "name": "The acceptance tests are not passing; establish a baseline before changing the API.",
+      "cost": 0.019862499999999998,
+      "tokens": 9800,
+      "lastActivity": "2026-12-09T11:00:30.001Z"
+    },
+    {
+      "agent": "codex",
+      "id": "2026/12/09/rollout-2026-12-09T15-30-00-01a2b3c4-0000-7000-8000-000000000002",
+      "name": "I made the same change on the wrong branch; rebase it onto main.",
+      "cost": 0.0029375,
+      "tokens": 2100,
+      "lastActivity": "2026-12-09T15:30:10.000Z"
+    }
+  ],
+  "measurements": {
+    "records": 3,
+    "creditRecords": 0,
+    "recordedCost": 0,
+    "reportCost": 0.022799999999999997,
+    "difference": 0.022799999999999997,
+    "toolCalls": 5,
+    "completed": 5,
+    "failed": 2,
+    "timingPairs": 5,
+    "missingStarts": 0,
+    "autoSelections": 0,
+    "switchCount": 1,
+    "switchCost": 0,
+    "componentRecords": 0,
+    "toolTokenRecords": 0,
+    "totalInput": 11000,
+    "toolTokens": 0,
+    "catalogSessions": 1
+  },
+  "tools": [
+    {
+      "name": "exec_command",
+      "calls": 2,
+      "completed": 2,
+      "failed": 1,
+      "unmatchedStarts": 0,
+      "durationMs": 17000
+    },
+    {
+      "name": "shell",
+      "calls": 1,
+      "completed": 1,
+      "failed": 1,
+      "unmatchedStarts": 0,
+      "durationMs": 6000
+    },
+    {
+      "name": "mcp:github/get_issue",
+      "calls": 1,
+      "completed": 1,
+      "failed": 0,
+      "unmatchedStarts": 0,
+      "durationMs": 1000
+    },
+    {
+      "name": "apply_patch",
+      "calls": 1,
+      "completed": 1,
+      "failed": 0,
+      "unmatchedStarts": 0,
+      "durationMs": 2000
+    }
+  ],
+  "modelCosts": [
+    {
+      "model": "gpt-5.2-codex",
+      "calls": 1,
+      "recordedCost": 0,
+      "unpricedCalls": 1
+    },
+    {
+      "model": "gpt-5.2",
+      "calls": 1,
+      "recordedCost": 0,
+      "unpricedCalls": 1
+    },
+    {
+      "model": "gpt-5-codex",
+      "calls": 1,
+      "recordedCost": 0,
+      "unpricedCalls": 1
+    }
+  ],
+  "modelSwitches": [
+    {
+      "session": "2026/12/08/rollout-2026-12-08T09-00-00-01a2b3c4-0000-7000-8000-000000000001",
+      "from": "gpt-5.2-codex",
+      "to": "gpt-5.2",
+      "cost": null,
+      "cacheWrite": 200,
+      "cacheRead": 3500,
+      "timestamp": "2026-12-09T11:00:30.000Z"
+    }
+  ],
+  "skills": {
+    "summary": "Historical catalogs were retained for 1 locally analyzed sessions: 640-640 characters; 2 distinct advertised skills. 1 have no recorded invocation in the date window. Catalog metadata may precede that window.",
+    "loaded": [
+      {
+        "name": "tdd",
+        "invocations": 1,
+        "sessions": 1,
+        "bodyCharacters": null,
+        "minBodyCharacters": null
+      }
+    ],
+    "unused": [
+      "deploy"
+    ],
+    "limits": "Character counts are not token counts or dollar amounts. The body column shows the largest recorded body length; missing lengths are unknown. Invocations include inline and reference-based records, not a count of fresh copies in every model request. A skill loaded before the window can remain in context without an in-window invocation.",
+    "recommendation": "Unused skills normally contribute advertised metadata, not their full bodies. Review large, broadly triggered skills, shorten descriptions, and load detailed resources only when needed. Use /skills to disable irrelevant skills and compare fresh sessions. No exact per-skill savings are calculated."
+  },
+  "heuristicSignals": [
+    {
+      "title": "Test-boundary and validation signals (keyword heuristic)",
+      "sessions": [
+        "2026/12/08/rollout-2026-12-08T09-00-00-01a2b3c4-0000-7000-8000-000000000001"
+      ]
+    },
+    {
+      "title": "Branch or repeated-change signals (keyword heuristic)",
+      "sessions": [
+        "2026/12/09/rollout-2026-12-09T15-30-00-01a2b3c4-0000-7000-8000-000000000002"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "session": "2026/12/09/rollout-2026-12-09T15-30-00-01a2b3c4-0000-7000-8000-000000000002",
+      "messages": [
+        {
+          "role": "user",
+          "timestamp": "2026-12-09T15:30:02.000Z",
+          "text": "I made the same change on the wrong branch; rebase it onto main."
+        },
+        {
+          "role": "assistant",
+          "timestamp": "2026-12-09T15:30:12.000Z",
+          "text": "Rebase stopped on a conflict."
+        }
+      ]
+    },
+    {
+      "session": "2026/12/08/rollout-2026-12-08T09-00-00-01a2b3c4-0000-7000-8000-000000000001",
+      "messages": [
+        {
+          "role": "user",
+          "timestamp": "2026-12-08T09:00:01.200Z",
+          "text": "The acceptance tests are not passing; establish a baseline before changing the API."
+        },
+        {
+          "role": "user",
+          "timestamp": "2026-12-09T11:00:01.000Z",
+          "text": "Now write the release notes."
+        },
+        {
+          "role": "assistant",
+          "timestamp": "2026-12-09T11:00:31.000Z",
+          "text": "Baseline recorded; release notes drafted."
+        }
+      ]
+    }
+  ],
+  "missingTranscripts": [],
+  "sampling": {
+    "sampledMessageRecords": 5,
+    "omittedMessageRecords": 0,
+    "perExcerptCharacterLimit": 800
+  }
+}

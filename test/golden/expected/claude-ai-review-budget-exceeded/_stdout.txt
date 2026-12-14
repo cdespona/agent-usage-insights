@@ -1,0 +1,1 @@
+Generating fresh prose with Claude Code CLI; this consumes AI credits.

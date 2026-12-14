@@ -116,3 +116,25 @@ test('explicit selections reject unsafe session identifiers for every agent', ()
     assert.throws(() => agent('copilot').discover(root, filters, [], [{ id: '..' }]), /Invalid session/);
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
+
+test('review agent options are validated before any work starts', () => {
+  const base = ['/repo', '20261201', '20261211'];
+  assert.throws(() => parseArgs([...base, '--review-agent', 'claude']), /require --ai-review/);
+  assert.throws(() => parseArgs([...base, '--ai-review', '--review-agent', 'gemini']), /Unsupported review agent gemini/);
+  assert.throws(() => parseArgs([...base, '--ai-review', '--review-agent', 'codex', '--max-review-credits', '1']), /no spending limit/);
+  assert.equal(parseArgs([...base, '--ai-review', '--review-agent', 'claude', '--max-review-credits', '0.5'])['review-agent'], 'claude');
+});
+
+test('every review CLI keeps its tools and persistence switched off', () => {
+  const { REVIEWERS } = require('../lib/reviewers.cjs');
+  const files = { output: '/out', workdir: '/empty', usage: '/out/u.json', lastMessage: '/out/m.txt' };
+  const args = id => REVIEWERS[id].args('PROMPT', {}, files);
+  assert(args('copilot').includes('--available-tools') && args('copilot').includes('--deny-tool'));
+  assert.deepEqual(args('claude').slice(args('claude').indexOf('--tools'), args('claude').indexOf('--tools') + 2), ['--tools', '']);
+  assert(args('claude').includes('--no-session-persistence') && args('claude').includes('--strict-mcp-config'));
+  assert.deepEqual(args('codex').slice(1, 3), ['--sandbox', 'read-only']);
+  assert(['--ephemeral', '--ignore-user-config', '--ignore-rules'].every(flag => args('codex').includes(flag)));
+  assert.equal(args('codex')[args('codex').indexOf('--cd') + 1], '/empty');
+  assert.throws(() => REVIEWERS.claude.result('{"is_error":true,"subtype":"error_during_execution"}'), /error_during_execution/);
+  assert.throws(() => REVIEWERS.claude.result('not json'), /not its JSON/);
+});

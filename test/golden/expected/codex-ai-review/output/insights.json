@@ -1,0 +1,15 @@
+{
+  "summary": "Mock review: the billing refactor dominates cost.",
+  "limits": "Mock review over sampled synthetic excerpts.",
+  "findings": [
+    {
+      "title": "Late layering feedback",
+      "evidence": "alpha asked to move responsibilities.",
+      "improvement": "Agree on layers first.",
+      "sessions": [
+        "2026/12/08/rollout-2026-12-08T09-00-00-01a2b3c4-0000-7000-8000-000000000001"
+      ]
+    }
+  ],
+  "nextStep": "Pilot a layering checklist."
+}
