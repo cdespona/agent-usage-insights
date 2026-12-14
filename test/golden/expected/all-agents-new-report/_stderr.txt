@@ -1,0 +1,13 @@
+mock ccusage: --yes ccusage@20.1.3 copilot session --since 20261201 --until 20261210 --timezone Europe/Madrid --json (telemetry disabled: true)
+mock ccusage staged: session-state/alpha/events.jsonl (17 lines), session-state/beta/events.jsonl (9 lines)
+mock ccusage: --yes ccusage@20.1.3 copilot daily --since 20261201 --until 20261210 --timezone Europe/Madrid --json (telemetry disabled: true)
+mock ccusage staged: session-state/alpha/events.jsonl (17 lines), session-state/beta/events.jsonl (9 lines)
+mock ccusage: --yes ccusage@20.1.3 claude session --since 20261201 --until 20261210 --timezone Europe/Madrid --json (telemetry disabled: true)
+mock ccusage staged: projects/-workspace-billing-service/c0ffee00-0000-4000-8000-000000000001/subagents/agent-a1b2c3.jsonl (2 lines), projects/-workspace-billing-service/c0ffee00-0000-4000-8000-000000000001.jsonl (14 lines)
+mock ccusage: --yes ccusage@20.1.3 claude daily --since 20261201 --until 20261210 --timezone Europe/Madrid --json (telemetry disabled: true)
+mock ccusage staged: projects/-workspace-billing-service/c0ffee00-0000-4000-8000-000000000001/subagents/agent-a1b2c3.jsonl (2 lines), projects/-workspace-billing-service/c0ffee00-0000-4000-8000-000000000001.jsonl (14 lines)
+mock ccusage: --yes ccusage@20.1.3 codex session --since 20261201 --until 20261210 --timezone Europe/Madrid --json (telemetry disabled: true)
+mock ccusage staged: sessions/2026/12/08/rollout-2026-12-08T09-00-00-01a2b3c4-0000-7000-8000-000000000001.jsonl (16 lines), sessions/2026/12/09/rollout-2026-12-09T15-30-00-01a2b3c4-0000-7000-8000-000000000002.jsonl (9 lines)
+mock ccusage: --yes ccusage@20.1.3 codex daily --since 20261201 --until 20261210 --timezone Europe/Madrid --json (telemetry disabled: true)
+mock ccusage staged: sessions/2026/12/08/rollout-2026-12-08T09-00-00-01a2b3c4-0000-7000-8000-000000000001.jsonl (16 lines), sessions/2026/12/09/rollout-2026-12-09T15-30-00-01a2b3c4-0000-7000-8000-000000000002.jsonl (9 lines)
+Warning: Ignored incomplete final line in /__TMP__/copilot-home/session-state/beta/events.jsonl; an active session may have been writing it.

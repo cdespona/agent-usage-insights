@@ -10,7 +10,7 @@
     "generator": "Copilot CLI",
     "requestedModel": "mock-model",
     "requestedCreditLimit": 1,
-    "inputBytes": 4149,
+    "inputBytes": 4206,
     "sampling": {
       "sampledMessageRecords": 5,
       "omittedMessageRecords": 0,
@@ -27,11 +27,13 @@
   ],
   "snapshots": [
     {
+      "agent": "copilot",
       "id": "beta",
       "sha256": "__SHA256__",
       "eventCount": 9
     },
     {
+      "agent": "copilot",
       "id": "alpha",
       "sha256": "__SHA256__",
       "eventCount": 17

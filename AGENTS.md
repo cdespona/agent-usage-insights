@@ -16,9 +16,12 @@
   synthetic fixtures. `README.md` documents the supported commands and limitations.
 - `test/agents.test.cjs` checks the adapter contract for every registered agent.
 - `test/golden.test.cjs` runs the CLI as a black box against the synthetic
-  logs in `test/golden/fixtures` (ccusage and Copilot replaced by mocks from
-  `test/support/golden-harness.cjs`) and compares stdout, stderr, exit code and
-  every output file with `test/golden/expected`.
+  logs in `test/golden/fixtures/<agent>-home` (ccusage and Copilot replaced by
+  mocks from `test/support/golden-harness.cjs`) and compares stdout, stderr,
+  exit code and every output file with `test/golden/expected`. The mock serves
+  `test/golden/fixtures/ccusage/<agent>/<command>.json`; for Claude Code and
+  Codex these were produced by running the real pinned ccusage over the same
+  fixture logs, so regenerate them that way if the fixture logs change.
 - `test/report-html.browser.test.cjs` opens the golden `report.html` files in
   Playwright's Chromium; it is skipped when Playwright is not installed.
 

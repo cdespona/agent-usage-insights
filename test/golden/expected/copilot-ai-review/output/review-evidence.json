@@ -4,7 +4,10 @@
     "repo": "/__TMP__/workspace/billing-service",
     "since": "20261201",
     "until": "20261210",
-    "timezone": "Europe/Madrid"
+    "timezone": "Europe/Madrid",
+    "agents": [
+      "copilot"
+    ]
   },
   "totals": {
     "inputTokens": 7200,
@@ -16,6 +19,7 @@
   },
   "sessions": [
     {
+      "agent": "copilot",
       "id": "alpha",
       "name": "Refactor billing layer and tests",
       "cost": 0.08,
@@ -25,6 +29,7 @@
       "lastActivity": "2026-12-03T10:01:00.000Z"
     },
     {
+      "agent": "copilot",
       "id": "beta",
       "name": "Fix the rebase conflicts <img src=x onerror=\"window.__xss=1\"></script> on the wrong branch",
       "cost": 0.0185,

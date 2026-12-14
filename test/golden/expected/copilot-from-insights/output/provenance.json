@@ -12,11 +12,13 @@
   ],
   "snapshots": [
     {
+      "agent": "copilot",
       "id": "beta",
       "sha256": "__SHA256__",
       "eventCount": 9
     },
     {
+      "agent": "copilot",
       "id": "alpha",
       "sha256": "__SHA256__",
       "eventCount": 17

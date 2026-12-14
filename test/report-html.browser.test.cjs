@@ -27,12 +27,19 @@ async function open(browser, scenario) {
 test('golden HTML reports render offline without errors', { skip }, async t => {
   const browser = await chromium.launch();
   try {
-    for (const scenario of ['copilot-new-report', 'copilot-from-insights', 'copilot-ai-review']) {
+    const expected = {
+      'copilot-new-report': ['Copilot', 2], 'copilot-from-insights': ['Copilot', 2], 'copilot-ai-review': ['Copilot', 2],
+      'claude-new-report': ['Claude Code', 1], 'codex-new-report': ['Codex', 2],
+      'all-agents-new-report': ['Copilot + Claude Code + Codex', 5], 'all-agents-from-insights': ['Copilot + Claude Code + Codex', 5],
+    };
+    for (const [scenario, [product, rows]] of Object.entries(expected)) {
       await t.test(scenario, async () => {
         const { page, problems, requests } = await open(browser, scenario);
-        assert.equal(await page.locator('#title').textContent(), 'billing-service / Copilot usage');
+        assert.equal(await page.locator('#title').textContent(), `billing-service / ${product} usage`);
+        assert.equal(await page.title(), `${product} usage overview`);
         assert.equal(await page.locator('#cards .card').count(), 4);
-        assert.equal(await page.locator('#rows tr').count(), 2);
+        assert.equal(await page.locator('#rows tr').count(), rows);
+        assert.equal(await page.locator('#agents-panel').isVisible(), product.includes('+'));
         assert(await page.locator('#finding-list .finding').count() >= 1);
         assert.deepEqual(problems, []);
         assert.deepEqual(requests, []);
@@ -62,5 +69,18 @@ test('search and model filters narrow the session table', { skip }, async () => 
     await page.fill('#search', '');
     await page.selectOption('#model', 'claude-haiku-4.5');
     assert.deepEqual(await page.locator('#rows tr').evaluateAll(rows => rows.map(row => row.id)), ['session-beta']);
+  } finally { await browser.close(); }
+});
+
+test('combined report splits cost by agent and labels each session', { skip }, async () => {
+  const browser = await chromium.launch();
+  try {
+    const { page, problems } = await open(browser, 'all-agents-new-report');
+    assert.deepEqual(await page.locator('#agent-costs .bar-row > span:first-child').allTextContents(), ['Copilot', 'Codex', 'Claude Code']);
+    assert.match(await page.locator('#session-alpha td:first-child > small').first().textContent(), /^Copilot · alpha$/);
+    assert.match(await page.locator('[id="session-c0ffee00-0000-4000-8000-000000000001"] td:first-child > small').first().textContent(), /^Claude Code · /);
+    await page.selectOption('#model', 'unknown');
+    assert.equal(await page.locator('#rows tr').count(), 1);
+    assert.deepEqual(problems, []);
   } finally { await browser.close(); }
 });

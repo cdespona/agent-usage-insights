@@ -1,5 +1,5 @@
-mock ccusage: --yes ccusage@20.1.3 copilot session --since 20261201 --until 20261210 --timezone Europe/Madrid --json
-mock ccusage staged: alpha (17 lines), beta (9 lines)
-mock ccusage: --yes ccusage@20.1.3 copilot daily --since 20261201 --until 20261210 --timezone Europe/Madrid --json
-mock ccusage staged: alpha (17 lines), beta (9 lines)
+mock ccusage: --yes ccusage@20.1.3 copilot session --since 20261201 --until 20261210 --timezone Europe/Madrid --json (telemetry disabled: true)
+mock ccusage staged: session-state/alpha/events.jsonl (17 lines), session-state/beta/events.jsonl (9 lines)
+mock ccusage: --yes ccusage@20.1.3 copilot daily --since 20261201 --until 20261210 --timezone Europe/Madrid --json (telemetry disabled: true)
+mock ccusage staged: session-state/alpha/events.jsonl (17 lines), session-state/beta/events.jsonl (9 lines)
 Warning: Ignored incomplete final line in /__TMP__/copilot-home/session-state/beta/events.jsonl; an active session may have been writing it.

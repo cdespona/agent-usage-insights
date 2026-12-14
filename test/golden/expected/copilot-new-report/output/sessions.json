@@ -34,7 +34,8 @@
           "cost": 0.04,
           "storedCost": 0.04
         }
-      ]
+      ],
+      "agent": "copilot"
     },
     {
       "sessionId": "beta",
@@ -70,7 +71,8 @@
           "cost": 0.002,
           "storedCost": 0.002
         }
-      ]
+      ],
+      "agent": "copilot"
     }
   ],
   "totals": {
