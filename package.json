@@ -5,7 +5,7 @@
   "license": "UNLICENSED",
   "engines": { "node": ">=18" },
   "scripts": {
-    "test": "node --test copilot-usage-report.test.cjs test/golden.test.cjs",
+    "test": "node --test copilot-usage-report.test.cjs test/agents.test.cjs test/golden.test.cjs",
     "test:golden:update": "UPDATE_GOLDEN=1 node --test test/golden.test.cjs",
     "test:browser": "node --test test/report-html.browser.test.cjs"
   },

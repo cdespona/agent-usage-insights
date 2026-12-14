@@ -2,11 +2,19 @@
 
 ## Project layout
 
-- `copilot-usage-report.cjs` is the Node CLI, session analysis, import, and
-  optional Copilot review orchestration.
+- `copilot-usage-report.cjs` is the Node CLI, agent-neutral session analysis,
+  import, and optional Copilot review orchestration.
+- `agents/` holds one adapter per supported agent (`agents/index.cjs` documents
+  the interface). An adapter finds and snapshots its sessions, stages them for
+  ccusage, and maps raw events onto neutral records (messages, tools, skills,
+  skill catalog, auto selections, usage receipts). The analysis reads only
+  those records, so a new agent should not need changes to it.
+- `lib/common.cjs` holds agent-independent helpers (dates, repository
+  matching, JSONL snapshots, JSON output).
 - `render-copilot-usage.cjs` renders the self-contained HTML report.
 - `copilot-usage-report.test.cjs` contains Node's built-in unit tests and
   synthetic fixtures. `README.md` documents the supported commands and limitations.
+- `test/agents.test.cjs` checks the adapter contract for every registered agent.
 - `test/golden.test.cjs` runs the CLI as a black box against the synthetic
   logs in `test/golden/fixtures` (ccusage and Copilot replaced by mocks from
   `test/support/golden-harness.cjs`) and compares stdout, stderr, exit code and
@@ -17,8 +25,7 @@
 ## Development and validation
 
 Use Node.js 18+, Git, and npm/npx. No dependency installation is required for
-the unit and golden tests: run `npm test` (or
-`node --test copilot-usage-report.test.cjs test/golden.test.cjs`) and, for CLI
+the unit, adapter and golden tests: run `npm test` and, for CLI
 changes, `node copilot-usage-report.cjs --help`. The browser smoke test needs
 `npm install` and `npx playwright install chromium`, then `npm run test:browser`.
 

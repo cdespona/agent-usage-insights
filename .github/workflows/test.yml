@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-      - run: node --test copilot-usage-report.test.cjs test/golden.test.cjs
+      - run: npm test
       - run: node copilot-usage-report.cjs --help
 
   browser:
