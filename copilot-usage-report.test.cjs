@@ -145,6 +145,14 @@ test('review evidence is bounded and omits fenced code and CLI @-attachment expa
   assert(review.evidence.sampling.omittedMessageRecords > 0);
 });
 
+test('AI prose with literal line breaks or tabs inside strings is accepted, structure stays strict', () => {
+  const reply = '{"summary":"First line\nsecond\tline","limits":"Quoted \\"x\\" and \\\\ kept","findings":[],"nextStep":"n"}';
+  const parsed = parseReviewResponse(reply, new Set());
+  assert.equal(parsed.summary, 'First line\nsecond\tline');
+  assert.equal(parsed.limits, 'Quoted "x" and \\ kept');
+  assert.throws(() => parseReviewResponse('{"summary":"a",\n"limits":"b" "findings":[]}', new Set()), SyntaxError);
+});
+
 test('AI prose parsing is strict and checks cited sessions', () => {
   const insights = { summary: 'summary', limits: 'limits', nextStep: 'next', findings: [] };
   assert.equal(parseReviewResponse('```json\n' + JSON.stringify(insights) + '\n```', new Set(['s'])).summary, 'summary');

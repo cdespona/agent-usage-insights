@@ -1,0 +1,86 @@
+{
+  "sessions": [
+    {
+      "sessionId": "alpha",
+      "messageCount": 3,
+      "firstActivity": "2026-12-02T09:03:00.000Z",
+      "lastActivity": "2026-12-03T10:01:00.000Z",
+      "inputTokens": 3600,
+      "outputTokens": 900,
+      "cacheCreationTokens": 600,
+      "cacheReadTokens": 2400,
+      "totalTokens": 7500,
+      "totalCost": 0.08,
+      "modelsUsed": [
+        "claude-sonnet-4.5",
+        "gpt-5.2"
+      ],
+      "modelBreakdowns": [
+        {
+          "modelName": "claude-sonnet-4.5",
+          "inputTokens": 2400,
+          "outputTokens": 600,
+          "cacheCreationTokens": 400,
+          "cacheReadTokens": 1600,
+          "cost": 0.04,
+          "storedCost": 0.04
+        },
+        {
+          "modelName": "gpt-5.2",
+          "inputTokens": 1200,
+          "outputTokens": 300,
+          "cacheCreationTokens": 200,
+          "cacheReadTokens": 800,
+          "cost": 0.04,
+          "storedCost": 0.04
+        }
+      ],
+      "agent": "copilot"
+    },
+    {
+      "sessionId": "beta",
+      "messageCount": 3,
+      "firstActivity": "2026-12-05T11:01:00.000Z",
+      "lastActivity": "2026-12-05T11:03:00.000Z",
+      "inputTokens": 3600,
+      "outputTokens": 900,
+      "cacheCreationTokens": 600,
+      "cacheReadTokens": 2400,
+      "totalTokens": 7500,
+      "totalCost": 0.0185,
+      "modelsUsed": [
+        "gpt-5.2",
+        "claude-haiku-4.5"
+      ],
+      "modelBreakdowns": [
+        {
+          "modelName": "gpt-5.2",
+          "inputTokens": 2400,
+          "outputTokens": 600,
+          "cacheCreationTokens": 400,
+          "cacheReadTokens": 1600,
+          "cost": 0.0165,
+          "storedCost": 0.01
+        },
+        {
+          "modelName": "claude-haiku-4.5",
+          "inputTokens": 1200,
+          "outputTokens": 300,
+          "cacheCreationTokens": 200,
+          "cacheReadTokens": 800,
+          "cost": 0.002,
+          "storedCost": 0.002
+        }
+      ],
+      "agent": "copilot"
+    }
+  ],
+  "totals": {
+    "inputTokens": 7200,
+    "outputTokens": 1800,
+    "cacheCreationTokens": 1200,
+    "cacheReadTokens": 4800,
+    "totalTokens": 15000,
+    "totalCost": 0.0985
+  }
+}
